@@ -68,3 +68,17 @@ calendar date, never split a FEFO operation. Keep detailed metrics, event
 identifiers, movement details and cancellation actions in disclosures.
 Cancellation confirmation, reload and API contracts remain unchanged.
 Local frontend backup directories are ignored by Git.
+
+
+## Product catalog (7.8.3.4)
+Use compact, fully clickable product cards with accessible native buttons, a
+fixed-size lazy-loaded product thumbnail and an icon fallback for missing,
+unsupported or failed image URLs. Catalog thumbnails accept HTTPS without
+embedded credentials and suppress the referrer; existing stored URLs are
+not changed. Search stays visible; advanced filters collapse at <=760px
+and display an active-filter count. Desktop uses a responsive card grid.
+Keep all catalog statistics, details, create/edit and lot-entry workflows.
+In OFF comparison, show actionable differences and nutrition basis conflicts
+first; unchanged or unavailable fields are accessible via an explicit toggle.
+The selection, confirmation and PATCH safeguards remain unchanged.
+No API or database changes.
