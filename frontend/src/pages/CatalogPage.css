@@ -83,3 +83,52 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.off-refresh-panel fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.off-comparison-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+.off-comparison-row {
+  border: 1px solid #385341;
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+.off-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0;
+}
+.off-checkbox input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
+.off-comparison-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.off-comparison-values > div {
+  padding: 10px;
+  background: #101b16;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.off-comparison-values p {
+  margin: 5px 0 0;
+}
+.off-comparison-values small {
+  color: #b0c7ba;
+}
