@@ -757,3 +757,8 @@
   .daily-macro-grid { grid-template-columns:1fr; }
   .dashboard-header h2 { font-size:1.55rem; }
 }
+
+@media (min-width:1000px) {
+  .dashboard-bento:not(:has(.bento-inventory)) .bento-alerts,
+  .dashboard-bento:not(:has(.bento-locations)) .bento-nutrition { grid-column:1/-1; }
+}
