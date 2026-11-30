@@ -14,7 +14,7 @@
   gap: 12px;
 }
 .catalog-metrics > div, .catalog-nutrients > div, .catalog-item {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
   padding: 14px;
   min-width: 0;
@@ -25,7 +25,7 @@
   margin: 6px 0 0;
 }
 .catalog-metrics dt, .catalog-nutrients dt, .catalog-metadata dt {
-  color: #b0c7ba;
+  color: var(--sf-muted);
   font-size: .85rem;
 }
 .catalog-filters {
@@ -45,8 +45,8 @@
 .catalog-filters select {
   padding: 12px;
   color: inherit;
-  background: #101b16;
-  border: 1px solid #446050;
+  background: var(--sf-bg);
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
 }
 .catalog-item {
@@ -61,7 +61,7 @@
   margin-top: auto;
 }
 .catalog-item .catalog-incomplete {
-  color: #f4d68a;
+  color: var(--sf-warning);
 }
 .catalog-metadata {
   display: grid;
@@ -97,7 +97,7 @@
   margin: 16px 0;
 }
 .off-comparison-row {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
   padding: 12px;
   min-width: 0;
@@ -122,7 +122,7 @@
 }
 .off-comparison-values > div {
   padding: 10px;
-  background: #101b16;
+  background: var(--sf-bg);
   border-radius: 8px;
   overflow-wrap: anywhere;
 }
@@ -130,5 +130,5 @@
   margin: 5px 0 0;
 }
 .off-comparison-values small {
-  color: #b0c7ba;
+  color: var(--sf-muted);
 }
