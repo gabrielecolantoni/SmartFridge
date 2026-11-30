@@ -9,6 +9,9 @@ import {
 } from "@zxing/library";
 
 import "../App.css";
+import "./ScannerPage.css";
+import SfIcon from "../components/SfIcon";
+import { formatNutritionNumber } from "../utils/nutritionUtils";
 
 import InventoryAddForm from "../components/InventoryAddForm";
 import BarcodeFreeProducts from "../components/BarcodeFreeProducts";
@@ -27,6 +30,9 @@ export default function ScannerPage() {
   const videoRef = useRef(null);
   const controlsRef = useRef(null);
   const scanningRef = useRef(false);
+  const cameraRequestRef = useRef(false);
+  const [cameraPending, setCameraPending] = useState(false);
+  const [manualOpen, setManualOpen] = useState(false);
   const lookupRef = useRef(false);
   const creationRef = useRef(false);
   const [creationBusy, setCreationBusy] = useState(false);
@@ -57,12 +63,13 @@ export default function ScannerPage() {
   }
 
   function openBarcodeFree() {
-    if (lookupRef.current || creationRef.current || editingProductId !== null) return;
+    if (lookupRef.current || creationRef.current || cameraRequestRef.current || editingProductId !== null) return;
     stopScanner();
     setBarcode("");
     setProduct(null);
     setUnknownBarcode(null);
     setMessage("");
+    setManualOpen(false);
     setShowBarcodeFree(true);
   }
 
@@ -166,7 +173,6 @@ export default function ScannerPage() {
     }
 
     lookupRef.current = true;
-
     setShowBarcodeFree(false);
     setUnknownBarcode(null);
     stopScanner();
@@ -194,6 +200,7 @@ export default function ScannerPage() {
         );
       }
 
+      setManualOpen(false);
       setProduct(foundProduct);
       setMessage("Prodotto trovato!");
 
@@ -201,6 +208,7 @@ export default function ScannerPage() {
 
       if (isUnknownBarcode(error)) {
 
+        setManualOpen(false);
         setUnknownBarcode(normalizedCode);
 
         return;
@@ -226,7 +234,7 @@ export default function ScannerPage() {
 
 
   async function startScanner() {
-    if (lookupRef.current || creationRef.current || editingProductId !== null) {
+    if (lookupRef.current || creationRef.current || cameraRequestRef.current || editingProductId !== null) {
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -244,6 +252,9 @@ export default function ScannerPage() {
     setShowBarcodeFree(false);
     setMessage("Avvio della fotocamera...");
 
+    cameraRequestRef.current = true;
+    setCameraPending(true);
+    setManualOpen(false);
     scanningRef.current = true;
     setScanning(true);
 
@@ -332,12 +343,18 @@ export default function ScannerPage() {
         setMessage(
         "Errore fotocamera: " + error.message
         );
+    } finally {
+      cameraRequestRef.current = false;
+      setCameraPending(false);
     }
   }
 
 
 
 async function loadCameras() {
+  if (cameraRequestRef.current || scanningRef.current || lookupRef.current || creationRef.current || editingProductId !== null) return;
+  cameraRequestRef.current = true;
+  setCameraPending(true);
   try {
     // Richiede il permesso di utilizzare la fotocamera
     const stream =
@@ -404,118 +421,98 @@ async function loadCameras() {
       "Errore rilevamento fotocamere: " +
       error.message
     );
+  } finally {
+    cameraRequestRef.current = false;
+    setCameraPending(false);
   }
 }
 
 
 
 
+  const hasResult = Boolean(product || unknownBarcode || showBarcodeFree);
+  const locked = loading || creationBusy || editingProductId !== null;
+  const actionLocked = locked || cameraPending;
+
   return (
-    <main className="container">
+    <section className="scanner-page">
+      <header className="scanner-heading">
+        <div>
+          <h2>Scansiona prodotto</h2>
+          <p>Inquadra un barcode o scegli un alimento dal catalogo.</p>
+        </div>
+      </header>
 
-      <section className="panel">
-        <h2>Scanner barcode</h2>
-        <p>
-          Inquadra un prodotto oppure inserisci
-          manualmente il codice.
-        </p>
-
-        <div className="camera">
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            playsInline
-          />
-          {!scanning && (
-            <div className="placeholder">
-              Fotocamera non attiva
+      <section className={"panel scanner-capture" + (hasResult && !scanning ? " has-result" : "")}>
+        <div className="camera scanner-camera">
+          <video ref={videoRef} autoPlay muted playsInline />
+          {scanning ? (
+            <div className="scanner-guide" aria-hidden="true">
+              <div className="scanner-reticle"><i/><i/><i/><i/><span/></div>
+            </div>
+          ) : (
+            <div className="placeholder scanner-placeholder">
+              <SfIcon name="scan" size={44}/>
+              <strong>Fotocamera non attiva</strong>
+              <span>Avvia la fotocamera per leggere un barcode.</span>
             </div>
           )}
+          {scanning && <span className="scanner-camera-label">Scansione attiva</span>}
         </div>
-
-
-        <div className="camera-settings">
-          <button
-            type="button"
-            onClick={loadCameras}
-          >
-            Rileva fotocamere
-          </button>
-
-          {cameras.length > 0 && (
-            <select
-              value={selectedCamera}
-              onChange={(e) => handleCameraChange(e.target.value)}
-            >
-              <option value="">
-                Fotocamera automatica
-              </option>
-
-              {cameras.map((camera, index) => (
-                <option
-                  key={camera.deviceId}
-                  value={camera.deviceId}
-                >
-                  {camera.label || `Fotocamera ${index + 1}`}
-                </option>
-              ))}
-            </select>
-          )}
-
-          <p>{cameraInfo}</p>
-        </div>
-
-        <button
-          className="primary"
-          disabled={loading || creationBusy || editingProductId !== null}
-          onClick={
-            scanning ? stopScanner : startScanner
-          }
-        >
-          {scanning
-            ? "Ferma scansione"
-            : "Avvia fotocamera"}
+        <button type="button" className="primary scanner-start"
+          disabled={locked || (cameraPending && !scanning)}
+          onClick={scanning ? stopScanner : startScanner}>
+          <SfIcon name="scan" size={20}/>
+          {scanning ? "Ferma scansione" : hasResult ? "Nuova scansione" : cameraPending ? "Attendi..." : "Avvia fotocamera"}
         </button>
-
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const code = barcode.trim();
-            if (code) lookupProduct(code);
-          }}
-        >
-          <label htmlFor="barcode">
-            Inserimento manuale
-          </label>
-
-          <div className="input-row">
-            <input
-              id="barcode"
-              type="text"
-              inputMode="numeric"
-              placeholder="Codice EAN / UPC"
-              value={barcode}
-              onChange={(e) => setBarcode(e.target.value)}
-              disabled={loading || creationBusy || editingProductId !== null}
-            />
-
-            <button
-              type="submit"
-              disabled={loading || creationBusy || editingProductId !== null}
-            >
-              {loading ? "Ricerca in corso..." : "Cerca"}
-            </button>
+        <details className="scanner-disclosure">
+          <summary><SfIcon name="settings" size={19}/> Fotocamera e impostazioni <span aria-hidden="true">⌄</span></summary>
+          <div className="camera-settings">
+            <button type="button" disabled={actionLocked || scanning} onClick={loadCameras}>Rileva fotocamere</button>
+            {cameras.length > 0 && (
+              <label>Fotocamera preferita
+                <select value={selectedCamera} disabled={actionLocked} onChange={event => handleCameraChange(event.target.value)}>
+                  <option value="">Fotocamera automatica</option>
+                  {cameras.map((camera, index) => (
+                    <option key={camera.deviceId || index} value={camera.deviceId}>
+                      {camera.label || `Fotocamera ${index + 1}`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {cameraInfo && <p role="status">{cameraInfo}</p>}
           </div>
-        </form>
+        </details>
 
-        <button type="button" disabled={loading || creationBusy || showBarcodeFree || editingProductId !== null}
-          onClick={openBarcodeFree}>
-          Prodotto senza barcode
+        <div className="scanner-disclosure scanner-manual">
+          <button type="button" className="scanner-disclosure-button" aria-expanded={manualOpen}
+            aria-controls="scanner-manual-form" disabled={actionLocked}
+            onClick={() => setManualOpen(previous => !previous)}>
+            <SfIcon name="keyboard" size={19}/> Inserisci barcode manualmente <span aria-hidden="true">{manualOpen ? "⌃" : "⌄"}</span>
+          </button>
+          <form id="scanner-manual-form" hidden={!manualOpen}
+            onSubmit={event => {
+              event.preventDefault();
+              if (actionLocked) return;
+              const code = barcode.trim();
+              if (code) lookupProduct(code);
+            }}>
+            <label htmlFor="barcode">Codice a barre</label>
+            <div className="input-row">
+              <input id="barcode" type="text" inputMode="numeric" placeholder="Codice EAN / UPC"
+                value={barcode} onChange={event => setBarcode(event.target.value)} disabled={actionLocked} required />
+              <button type="submit" disabled={actionLocked}>Cerca</button>
+            </div>
+          </form>
+        </div>
+        <button type="button" className="scanner-disclosure-button scanner-no-barcode"
+          disabled={actionLocked || showBarcodeFree} onClick={openBarcodeFree}>
+          <SfIcon name="food" size={19}/> Prodotto senza barcode <SfIcon name="arrow" size={18}/>
         </button>
 
-        {loading && <p>Ricerca prodotto...</p>}
-        {message && <p role="status">{message}</p>}
+        {loading && <p className="scanner-status" role="status">Ricerca prodotto...</p>}
+        {message && <p className="scanner-status" role="status">{message}</p>}
       </section>
 
       {showBarcodeFree && (
@@ -528,7 +525,8 @@ async function loadCameras() {
       )}
 
       {product && (
-        <section className="panel product">
+        <section className="panel product scanner-product">
+          <div className="scanner-product-header">
           {product.image_url && (
             <img
               src={product.image_url}
@@ -542,39 +540,38 @@ async function loadCameras() {
             <p>Barcode: {product.barcode ?? "Non presente"}</p>
           </div>
 
-          <h3>
-            Valori per {product.nutrition_basis}
-          </h3>
+          </div>
+          <h3>Valori nutrizionali per {product.nutrition_basis === "100ml" ? "100 ml" : "100 g"}</h3>
 
 
           <div className="nutrition">
 
             <div>
               <strong>
-                {product.nutrition?.kcal ?? "—"}
+                {formatNutritionNumber(product.nutrition?.kcal)}
               </strong>
               <span>kcal</span>
             </div>
 
             <div>
               <strong>
-                {product.nutrition?.protein ?? "—"}
+                {formatNutritionNumber(product.nutrition?.protein)}
               </strong>
-              <span>Proteine</span>
+              <span>Proteine (g)</span>
             </div>
 
             <div>
               <strong>
-                {product.nutrition?.carbs ?? "—"}
+                {formatNutritionNumber(product.nutrition?.carbs)}
               </strong>
-              <span>Carboidrati</span>
+              <span>Carboidrati (g)</span>
             </div>
 
             <div>
               <strong>
-                {product.nutrition?.fat ?? "—"}
+                {formatNutritionNumber(product.nutrition?.fat)}
               </strong>
-              <span>Grassi</span>
+              <span>Grassi (g)</span>
             </div>
 
           </div>
@@ -614,6 +611,6 @@ async function loadCameras() {
           onBusyChange={handleCreationBusy}
         />
       )}
-    </main>
+    </section>
   );
 }

@@ -110,18 +110,19 @@ export default function InventoryAddForm({ product, onBusyChange }) {
 
   return (
     <section className="inventory-form">
-      <h2>Aggiungi all'inventario</h2>
+      <h2>Aggiungi lotto</h2>
 
       <p className="inventory-product-name">
         {product?.name || "Prodotto selezionato"}
       </p>
 
       <form onSubmit={handleSubmit}>
-        <div className="inventory-form-grid">
-          <label>
+        <fieldset className="inventory-form-grid" disabled={saving}>
+          <label className="inventory-quantity-field">
             Quantità
             <input
               type="number"
+              inputMode="decimal"
               min="0.01"
               step="any"
               value={quantity}
@@ -133,7 +134,7 @@ export default function InventoryAddForm({ product, onBusyChange }) {
             />
           </label>
 
-          <label>
+          <label className="inventory-unit-field">
             Unità
             <select
               value={unit}
@@ -173,7 +174,7 @@ export default function InventoryAddForm({ product, onBusyChange }) {
           </label>
 
           <label className="inventory-full-width">
-            Data di scadenza
+            Data di scadenza (facoltativa)
             <input
               type="date"
               value={expiryDate}
@@ -182,7 +183,8 @@ export default function InventoryAddForm({ product, onBusyChange }) {
               }
             />
           </label>
-        </div>
+        </fieldset>
+        <p className="inventory-expiry-note">Lascia vuoto il campo scadenza se non è disponibile.</p>
 
         <button
           type="submit"
@@ -202,7 +204,7 @@ export default function InventoryAddForm({ product, onBusyChange }) {
               ? "inventory-feedback success"
               : "inventory-feedback error"
           }
-          role="status"
+          role={success ? "status" : "alert"}
         >
           {message}
         </p>
