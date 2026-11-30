@@ -20,6 +20,7 @@ function displayValue(value, unit) {
 export default function OffRefreshPanel({ productId, onSaved, onCancel, onBusyChange }) {
   const [comparison, setComparison] = useState(null);
   const [selected, setSelected] = useState([]);
+  const [showAll, setShowAll] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -31,6 +32,7 @@ export default function OffRefreshPanel({ productId, onSaved, onCancel, onBusyCh
   function reload() {
     if (saveRef.current || loading) return;
     setComparison(null);
+    setShowAll(false);
     setSelected([]);
     setConfirmed(false);
     setError("");
@@ -126,9 +128,11 @@ export default function OffRefreshPanel({ productId, onSaved, onCancel, onBusyCh
               </button>
               <button type="button" onClick={() => setSelected([])}>Deseleziona tutto</button>
             </div>
+            <label className="off-checkbox"><input type="checkbox" checked={showAll} onChange={event => setShowAll(event.target.checked)}/> Mostra anche i campi invariati o non disponibili</label>
+            {!rows.some(row => row.selectable) && <p>Nessun aggiornamento disponibile per i campi utilizzabili. Puoi visualizzare tutti i dati con il controllo qui sopra.</p>}
             <div className="off-comparison-list">
-              {rows.map(row => (
-                <article className="off-comparison-row" key={row.key}>
+              {rows.filter(row => showAll || row.selectable || row.status === "basis_mismatch").map(row => (
+                <article className="off-comparison-row" data-status={row.status} key={row.key}>
                   <label className="off-checkbox">
                     <input type="checkbox" disabled={!selectable(row)}
                       checked={selected.includes(row.key) && selectable(row)}
@@ -146,7 +150,7 @@ export default function OffRefreshPanel({ productId, onSaved, onCancel, onBusyCh
               ))}
             </div>
             <p role="status">{count} campi selezionati. I dati mancanti in OFF non cancellano quelli locali.</p>
-            <button type="button" disabled={!count || saving || needsReload} onClick={save}>
+            <button className="off-apply" type="button" disabled={!count || saving || needsReload} onClick={save}>
               {saving ? "Salvataggio..." : "Applica aggiornamenti selezionati"}
             </button>
           </fieldset>
