@@ -10,6 +10,7 @@ import Navbar from "./components/Navbar";
 
 import DashboardPage from "./pages/DashboardPage";
 import ScannerPage from "./pages/ScannerPage";
+import CatalogPage from "./pages/CatalogPage";
 import InventoryPage from "./pages/InventoryPage";
 import ConsumptionsPage from "./pages/ConsumptionsPage";
 import SettingsPage from "./pages/SettingsPage";
@@ -48,6 +49,11 @@ export default function App() {
               <Route
                 path="/scanner"
                 element={<ScannerPage />}
+              />
+
+              <Route
+                path="/catalog"
+                element={<CatalogPage />}
               />
 
               <Route
