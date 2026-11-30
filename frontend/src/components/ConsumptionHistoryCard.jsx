@@ -78,34 +78,14 @@ export default function ConsumptionHistoryCard({
 
       </div>
 
-      <p>
-        Evento #{eventId ?? "N/D"}
-        {" · "}
-        Lotto #{event.batch_id ?? "N/D"}
-      </p>
-
-      <div className="history-quantity">
-
-        <strong>
-          {formatNumber(event.quantity)} {event.unit}
-        </strong>
-
+      <div className="history-card-primary">
+        <strong>{formatNumber(event.quantity)} {event.unit}</strong>
+        <span>{formatNumber(nutrition.kcal)} kcal</span>
       </div>
-
-      <p>
-        Consum ato il:{" "}
-        {formatDateTime(event.consumed_at)}
-      </p>
-
-      <p>
-        Stato:{" "}
-        {event.is_cancelled == null
-          ? "Non disponibile"
-          : cancelled
-            ? "Annullato"
-            : "Attivo"}
-      </p>
-
+      <p className="history-card-meta">{formatDateTime(event.consumed_at)} · {event.is_cancelled == null ? "Stato non disponibile" : cancelled ? "Annullato" : "Attivo"}</p>
+      <details className="history-event-detail">
+        <summary>Dettagli consumo</summary>
+        <p>Evento #{eventId ?? "N/D"} · Lotto #{event.batch_id ?? "N/D"}</p>
       {cancelled && (
         <p className="history-cancelled">
           Annullato il:{" "}
@@ -171,6 +151,7 @@ export default function ConsumptionHistoryCard({
         </p>
       )}
 
+      </details>
     </article>
   );
 }
