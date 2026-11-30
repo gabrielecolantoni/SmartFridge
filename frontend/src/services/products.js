@@ -18,3 +18,7 @@ export function isOffNotFound(error) {
   return error?.status === 404 &&
     /^Prodotto non trovato su Open Food Facts\.?$/i.test(error.message ?? "");
 }
+
+export function getProducts(options = {}) {
+  return apiRequest("/products", { signal: options.signal });
+}
