@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAlerts } from "../context/AlertsContext";
 
 import AlertCard from "../components/alerts/AlertCard";
+import SfIcon from "../components/SfIcon";
 
 import "./AlertsPage.css";
 
@@ -71,7 +72,7 @@ export default function AlertsPage() {
   return (
     <section className="alerts-page">
 
-      <h2>Centro notifiche</h2>
+      <header className="alerts-heading"><div><h2>Centro notifiche</h2><p>Controlla le scadenze e le notifiche dei tuoi alimenti.</p></div></header>
 
       <div className="alerts-toolbar">
 
@@ -80,7 +81,7 @@ export default function AlertsPage() {
           onClick={reloadAlerts}
           disabled={loading || busy}
         >
-          Aggiorna elenco
+          <SfIcon name="refresh" size={18}/> Aggiorna elenco
         </button>
 
         <button
@@ -178,15 +179,13 @@ export default function AlertsPage() {
             Segna tutte come lette
           </button>
 
-          <p>
+          <p className="alerts-results" role="status">
             Notifiche visualizzate:{" "}
             {visibleAlerts.length}
           </p>
 
           {visibleAlerts.length === 0 && (
-            <p>
-              Nessuna notifica in questa categoria.
-            </p>
+            <div className="alerts-empty"><SfIcon name="bell" size={30}/><p>Nessuna notifica in questa categoria.</p></div>
           )}
 
           <div className="alerts-grid">
