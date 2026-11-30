@@ -1,6 +1,8 @@
 
 import { useRef, useState } from "react";
 import "./InventoryAddForm.css";
+import useCategories from "../utils/useCategories";
+import { findCategoryDays, suggestedExpiry } from "../utils/categoryExpiry";
 
 function todayLocal() {
   const date = new Date();
@@ -17,7 +19,11 @@ export default function InventoryAddForm({ product, onBusyChange }) {
   const [unit, setUnit] = useState(product?.nutrition_basis === "100ml" ? "ml" : "g");
   const [location, setLocation] = useState("Dispensa");
   const [purchaseDate, setPurchaseDate] = useState(todayLocal);
-  const [expiryDate, setExpiryDate] = useState("");
+  const [manualExpiry, setManualExpiry] = useState(null);
+  const { categories, loading: categoriesLoading, error: categoriesError, reload: reloadCategories } = useCategories();
+  const days = findCategoryDays(categories, product?.category);
+  const estimate = suggestedExpiry(purchaseDate, days);
+  const expiryDate = manualExpiry ?? estimate;
 
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -28,7 +34,7 @@ export default function InventoryAddForm({ product, onBusyChange }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (saveRef.current) return;
+    if (saveRef.current || categoriesLoading) return;
 
     setMessage("");
     setSuccess(false);
@@ -94,7 +100,7 @@ export default function InventoryAddForm({ product, onBusyChange }) {
 
       // Prepara il modulo per un eventuale altro lotto
       setQuantity("");
-      setExpiryDate("");
+      setManualExpiry(null);
 
     } catch (error) {
       setMessage(
@@ -179,17 +185,27 @@ export default function InventoryAddForm({ product, onBusyChange }) {
               type="date"
               value={expiryDate}
               onChange={(event) =>
-                setExpiryDate(event.target.value)
+                setManualExpiry(event.target.value)
               }
             />
           </label>
         </fieldset>
-        <p className="inventory-expiry-note">Lascia vuoto il campo scadenza se non è disponibile.</p>
+        <div className="inventory-expiry-note">
+          {categoriesLoading ? <p role="status">Caricamento regole categoria...</p> : categoriesError ? (
+            <p role="status">Regole non disponibili: puoi inserire la data manualmente. <button type="button" disabled={saving} onClick={reloadCategories}>Riprova</button></p>
+          ) : days !== null && estimate ? (
+            <>
+              <p>{manualExpiry === null ? "Data indicativa proposta" : "Data personalizzata"} · {product.category}: +{days} giorni dall'acquisto. Usa la data riportata sulla confezione se presente; la stima non garantisce la sicurezza dell'alimento.</p>
+              <button type="button" disabled={saving} onClick={() => setManualExpiry(null)}>Usa stima categoria</button>
+              <button type="button" disabled={saving} onClick={() => setManualExpiry("")}>Nessuna scadenza</button>
+            </>
+          ) : <p>Lascia vuoto il campo scadenza se non è disponibile.</p>}
+        </div>
 
         <button
           type="submit"
           className="inventory-submit"
-          disabled={saving}
+          disabled={saving || categoriesLoading}
         >
           {saving
             ? "Salvataggio..."
