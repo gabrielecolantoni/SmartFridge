@@ -8,6 +8,7 @@ import {
   Navigate
 } from "react-router";
 
+import "./App.css";
 import Navbar from "./components/Navbar";
 
 import DashboardPage from "./pages/DashboardPage";
@@ -21,7 +22,6 @@ import AlertsPage from "./pages/AlertsPage";
 
 import { AlertsProvider } from "./context/AlertsContext";
 
-import "./App.css";
 import "./styles/design-system.css";
 
 const ScannerPage = lazy(() => import("./pages/ScannerPage"));
