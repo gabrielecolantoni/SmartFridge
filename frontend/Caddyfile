@@ -1,17 +1,25 @@
-
 {
     default_sni 192.168.1.9
 }
 
 https://192.168.1.9 {
     tls internal
+    root * /srv
 
     handle_path /api/* {
+        header Cache-Control "no-store"
         reverse_proxy backend:8000
     }
 
+    @static path /assets/* /icons/* /sw.js /manifest.webmanifest /offline.html /favicon.svg
+    handle @static {
+        header Cache-Control "no-cache"
+        header /manifest.webmanifest Content-Type "application/manifest+json"
+        file_server
+    }
+
     handle {
-        root * /srv
+        header Cache-Control "no-cache"
         try_files {path} /index.html
         file_server
     }
