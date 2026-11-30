@@ -55,3 +55,16 @@ Camera discovery is disabled during scanning; guard pending camera acquisition
 against overlapping starts. Torch support is deferred until device capability
 testing. The shared lot form uses neutral tokens, decimal quantity input,
 explicit optional expiry and disabled fields during saving. No API payload changes.
+
+
+## Consumption and nutrition (7.8.3.3)
+Use the selected nutrition period's server totals and the existing macro
+distribution helper; the ring shows estimated energy shares (4-4-9), never
+a calorie goal. Show daily energy bars for periods of 2–31 calendar days,
+with explicit N/D for missing values and the full daily table available for
+all valid periods. History filters are independent from nutrition period
+selection. Group already filtered and sorted operations/events by Rome
+calendar date, never split a FEFO operation. Keep detailed metrics, event
+identifiers, movement details and cancellation actions in disclosures.
+Cancellation confirmation, reload and API contracts remain unchanged.
+Local frontend backup directories are ignored by Git.
