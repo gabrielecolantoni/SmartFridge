@@ -38,6 +38,7 @@ import Recommendations
 import DailyNutrition
   from "../components/dashboard/DailyNutrition";
 
+import SfIcon from "../components/SfIcon";
 import "./DashboardPage.css";
 
 function validateDashboard(data) {
@@ -158,7 +159,9 @@ export default function DashboardPage() {
 
         <div>
 
-          <h2>Dashboard</h2>
+          <span className="dashboard-eyebrow">LA TUA DISPENSA DIGITALE</span>
+          <h2>La tua cucina, sotto controllo.</h2>
+          <p>Inventario, scadenze e nutrizione in un unico posto.</p>
 
           {inventory?.today && (
             <p>
@@ -175,6 +178,7 @@ export default function DashboardPage() {
           disabled={loading || alertsBusy}
         >
 
+          <SfIcon name="refresh" size={18}/>
           {loading
             ? "Aggiornamento..."
             : "Aggiorna"}
@@ -217,41 +221,26 @@ export default function DashboardPage() {
         </p>
       )}
 
-      {!loading && !error && inventory && (
-
-        <>
-
-          <InventoryOverview
-            inventory={inventory}
-          />
-
-          <LocationOverview
-            locations={inventory.locations}
-            totalBatches={inventory.total_batches}
-          />
-
-        </>
-
-      )}
-
-      <ExpiryOverview
-        warningDays={warningDays}
-        onWarningDaysChange={handleWarningDaysChange}
-        refreshVersion={refreshVersion}
-      />
-
-      <AlertsOverview />
-
-      <Recommendations
-        warningDays={warningDays}
-        refreshVersion={refreshVersion}
-      />
-
-      <DailyNutrition
-        refreshVersion={refreshVersion}
-      />
-
-      <QuickActions />
+      <div className="dashboard-bento">
+        <div className="bento-quick"><QuickActions /></div>
+        {!loading && !error && inventory && (
+          <div className="bento-inventory"><InventoryOverview inventory={inventory} /></div>
+        )}
+        <div className="bento-alerts"><AlertsOverview /></div>
+        <div className="bento-expiry">
+          <ExpiryOverview warningDays={warningDays}
+            onWarningDaysChange={handleWarningDaysChange} refreshVersion={refreshVersion} />
+        </div>
+        <div className="bento-recommendations">
+          <Recommendations warningDays={warningDays} refreshVersion={refreshVersion} />
+        </div>
+        {!loading && !error && inventory && (
+          <div className="bento-locations">
+            <LocationOverview locations={inventory.locations} totalBatches={inventory.total_batches} />
+          </div>
+        )}
+        <div className="bento-nutrition"><DailyNutrition refreshVersion={refreshVersion} /></div>
+      </div>
 
     </section>
   );
