@@ -82,3 +82,26 @@ In OFF comparison, show actionable differences and nutrition basis conflicts
 first; unchanged or unavailable fields are accessible via an explicit toggle.
 The selection, confirmation and PATCH safeguards remain unchanged.
 No API or database changes.
+
+
+## Settings, notifications and categories (7.8.3.5)
+Settings exposes the existing local Dashboard theme and pre-warning preference
+(not the fixed 7-day automatic alerts threshold). Category names and optional
+durations are shared through GET/PUT /categories and the additive SQLite
+category_rules table, created by existing startup create_all. The list includes
+standard names, categories on products and persisted custom rules. Matching
+ignores surrounding spaces and case; existing product strings are unchanged.
+All initial durations are null. Configure whole days 1–3650, or leave empty
+to disable. A custom category entered in a product form appears in the list
+after saving the product; a category created in Settings is persisted independently.
+No rename/delete or bulk product recategorization yet.
+
+The shared lot form computes a suggested date from purchase date + configured
+days, using calendar arithmetic. Manual changes (including clearing the date)
+take precedence until a new lot is entered or the user restores the estimate.
+Rules are read when opening the form; existing batches are not updated.
+Estimates are labeled in the form, but the saved batch retains the original
+expiry_date field only; there is no persisted estimate provenance yet.
+These are user-defined reminders, not validated food safety lifetimes.
+The date on packaging takes precedence. If the rule endpoint fails, manual lot
+entry remains available. API callers can still explicitly supply a date or null.

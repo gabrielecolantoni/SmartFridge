@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { createProduct, updateProduct } from "../services/products";
+import CategorySelect from "./CategorySelect";
 
 const fields = [
   ["name", "Nome prodotto", 200],
@@ -137,7 +138,9 @@ export default function ProductForm({
             <small>{editing ? "Lascia vuoto per rimuovere il barcode." : "Lascia vuoto se il prodotto non ha un barcode."}</small>
           </label>
         )}
-        {fields.map(([key, label, max]) => (
+        {fields.map(([key, label, max]) => key === "category" ? (
+          <CategorySelect key={key} value={values.category} onChange={value => change("category", value)} />
+        ) : (
           <label key={key}>{label}
             <input value={values[key]} maxLength={max} required={key === "name"}
               onChange={event => change(key, event.target.value)} />
