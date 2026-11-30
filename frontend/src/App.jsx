@@ -1,5 +1,7 @@
 
+import { useState } from "react";
 import {
+  useLocation,
   BrowserRouter,
   Routes,
   Route,
@@ -19,25 +21,26 @@ import AlertsPage from "./pages/AlertsPage";
 import { AlertsProvider } from "./context/AlertsContext";
 
 import "./App.css";
+import "./styles/design-system.css";
 
-export default function App() {
-
+const THEME_KEY = "smartfridge_dashboard_theme";
+function readTheme() {
+  try {
+    const value = localStorage.getItem(THEME_KEY);
+    return ["dark", "light", "system"].includes(value) ? value : "dark";
+  } catch { return "dark"; }
+}
+function AppShell() {
+  const dashboard = useLocation().pathname === "/";
+  const [theme, setTheme] = useState(readTheme);
+  function changeTheme(value) {
+    setTheme(value);
+    try { localStorage.setItem(THEME_KEY, value); } catch { /* preference is session-only */ }
+  }
   return (
-
-    <BrowserRouter>
-
-      <AlertsProvider>
-
-        <div className="app">
-
-          <header>
-            <h1>SmartFridge</h1>
-            <p>Fridge & Pantry Manager</p>
-          </header>
-
-          <Navbar />
-
-          <main>
+    <div className="app sf-app" data-theme={dashboard ? theme : "dark"}>
+      <Navbar dashboard={dashboard} theme={theme} onThemeChange={changeTheme} />
+      <main className="sf-main">
 
             <Routes>
 
@@ -82,14 +85,15 @@ export default function App() {
               />
 
             </Routes>
+      </main>
+    </div>
+  );
+}
 
-          </main>
-
-        </div>
-
-      </AlertsProvider>
-
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AlertsProvider><AppShell /></AlertsProvider>
     </BrowserRouter>
-
   );
 }
