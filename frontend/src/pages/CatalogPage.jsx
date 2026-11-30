@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { getProducts } from "../services/products";
 import ProductForm from "../components/ProductForm";
 import ProductEditPanel from "../components/ProductEditPanel";
+import OffRefreshPanel from "../components/OffRefreshPanel";
+import { isLookupBarcode } from "../utils/offComparison";
 import InventoryAddForm from "../components/InventoryAddForm";
 import { formatNutritionNumber } from "../utils/nutritionUtils";
 import {
@@ -223,8 +225,16 @@ export default function CatalogPage() {
           <div className="catalog-actions">
             <button type="button" onClick={() => { setMessage(""); setMode("edit"); }}>Modifica prodotto</button>
             <button type="button" onClick={() => { setMessage(""); setMode("lot"); }}>Aggiungi lotto</button>
+            <button type="button" disabled={!isLookupBarcode(selected.barcode)}
+              onClick={() => { setMessage(""); setMode("off"); }}>Confronta con Open Food Facts</button>
           </div>
+          {!isLookupBarcode(selected.barcode) && <p>Il confronto con Open Food Facts richiede un barcode valido.</p>}
         </section>
+      )}
+      {selected && mode === "off" && (
+        <OffRefreshPanel key={selected.id} productId={selected.id}
+          onSaved={updated => handleSaved(updated)} onCancel={() => setMode("detail")}
+          onBusyChange={handleBusyChange} />
       )}
       {selected && mode === "edit" && (
         <ProductEditPanel key={selected.id} productId={selected.id}
