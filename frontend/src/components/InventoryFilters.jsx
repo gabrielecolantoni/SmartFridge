@@ -1,9 +1,16 @@
 
+import { useId, useState } from "react";
+
 export default function InventoryFilters({
   filters,
   onChange,
   onReset
 }) {
+
+  const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+  const activeCount = Number(filters.location !== "all") +
+    Number(filters.expiryStatus !== "all") + Number(filters.sortBy !== "expiry_asc");
 
   function updateFilter(field, value) {
     onChange(previous => ({
@@ -15,7 +22,7 @@ export default function InventoryFilters({
   return (
     <div className="inventory-filters">
 
-      <label>
+      <label className="inventory-search">
         Cerca prodotto
         <input
           type="search"
@@ -27,6 +34,13 @@ export default function InventoryFilters({
         />
       </label>
 
+      <button type="button" className="inventory-filter-toggle"
+        aria-expanded={expanded} aria-controls={panelId}
+        onClick={() => setExpanded(previous => !previous)}>
+        {expanded ? "Nascondi filtri" : "Mostra filtri"}{activeCount > 0 ? ` (${activeCount} attivi)` : ""}
+      </button>
+
+      <div id={panelId} className={"inventory-advanced-filters" + (expanded ? " is-expanded" : "")}>
       <label>
         Posizione
         <select
@@ -87,7 +101,10 @@ export default function InventoryFilters({
         </select>
       </label>
 
+      </div>
+
       <button
+        className="inventory-reset-filters"
         type="button"
         onClick={onReset}
       >
