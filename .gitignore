@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.git
+.gitignore
+__pyache__
+*.pyc
+*.pyo
+*.db
+.env
+.venv
+venv
+.ides
+.vscode
+dist
+node_modules
