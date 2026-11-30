@@ -580,7 +580,9 @@ async function loadCameras() {
           </div>
 
           <button type="button" disabled={creationBusy || editingProductId !== null}
-            onClick={() => setEditingProductId(product.id ?? product.product_id)}>
+            onClick={() => {
+              if (!creationRef.current) setEditingProductId(product.id ?? product.product_id);
+            }}>
             Modifica prodotto
           </button>
         </section>
@@ -600,6 +602,7 @@ async function loadCameras() {
         <InventoryAddForm
             key={product.id ?? product.product_id ?? product.barcode}
             product={product}
+            onBusyChange={handleCreationBusy}
         />
        )}
 
