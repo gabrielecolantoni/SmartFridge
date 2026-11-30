@@ -1,24 +1,31 @@
 
 import { Link } from "react-router";
+import SfIcon from "../SfIcon";
 
 const actions = [
   {
     path: "/scanner",
-    icon: "📷",
+    icon: "scan",
     title: "Scansiona prodotto",
     description: "Aggiungi un prodotto all'inventario"
   },
   {
     path: "/inventory",
-    icon: "📦",
+    icon: "box",
     title: "Apri inventario",
     description: "Gestisci prodotti, lotti e consumi"
   },
   {
     path: "/consumptions",
-    icon: "🍽️",
+    icon: "food",
     title: "Visualizza consumi",
     description: "Consulta cronologia e nutrizione"
+  },
+  {
+    path: "/catalog",
+    icon: "book",
+    title: "Catalogo prodotti",
+    description: "Consulta e modifica gli alimenti"
   }
 ];
 
@@ -43,7 +50,7 @@ export default function QuickActions() {
               className="dashboard-action-icon"
               aria-hidden="true"
             >
-              {action.icon}
+              <SfIcon name={action.icon} size={24} />
             </span>
 
             <strong>{action.title}</strong>

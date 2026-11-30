@@ -225,14 +225,19 @@ export default function DailyNutrition({
           )}
 
           <div className="daily-energy">
-
-            <span>Energia registrata</span>
-
-            <strong>
-              {formatNutritionNumber(selected?.kcal)}
-              {" "}kcal
-            </strong>
-
+            <div className="daily-energy-value">
+              <span>Energia registrata</span>
+              <strong>{formatNutritionNumber(selected?.kcal)} kcal</strong>
+              <small>Consumi registrati nella giornata selezionata</small>
+            </div>
+            {showDistribution && (
+              <div className="daily-donut" aria-hidden="true" style={{
+                "--protein-end": `${macros[0].percentage}%`,
+                "--carbs-end": `${macros[0].percentage + macros[1].percentage}%`
+              }}>
+                <span>Macro</span>
+              </div>
+            )}
           </div>
 
           <div className="daily-macro-grid">
@@ -268,38 +273,7 @@ export default function DailyNutrition({
           </div>
 
           {showDistribution && (
-
-            <>
-
-              <h4>Distribuzione energetica stimata</h4>
-
-              <div
-                className="daily-macro-distribution"
-                aria-hidden="true"
-              >
-
-                {macros.map(macro => (
-
-                  <div
-                    key={macro.key}
-                    className={
-                      `macro-segment ${macro.key}`
-                    }
-                    style={{
-                      width: `${macro.percentage}%`
-                    }}
-                  />
-
-                ))}
-
-              </div>
-
-              <small>
-                Stima basata sui fattori 4-4-9.
-              </small>
-
-            </>
-
+            <p className="daily-distribution-note">Distribuzione energetica stimata dai macronutrienti (fattori 4-4-9), non un obiettivo calorico.</p>
           )}
 
           <h3>Andamento ultimi 7 giorni</h3>

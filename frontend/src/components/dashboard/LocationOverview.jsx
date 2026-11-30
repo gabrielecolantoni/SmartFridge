@@ -3,21 +3,23 @@ import {
   formatNutritionNumber
 } from "../../utils/nutritionUtils";
 
+import SfIcon from "../SfIcon";
+
 function getLocationIcon(location) {
   switch (location.toLowerCase()) {
 
     case "frigo":
-      return "🧊";
+      return "fridge";
 
     case "dispensa":
-      return "📦";
+      return "box";
 
     case "freezer":
     case "congelatore":
-      return "❄️";
+      return "snow";
 
     default:
-      return "📍";
+      return "pin";
   }
 }
 
@@ -73,7 +75,7 @@ export default function LocationOverview({
               <div className="dashboard-location-header">
 
                 <span aria-hidden="true">
-                  {getLocationIcon(location)}
+                  <SfIcon name={getLocationIcon(location)} size={23}/>
                 </span>
 
                 <h3>{location}</h3>

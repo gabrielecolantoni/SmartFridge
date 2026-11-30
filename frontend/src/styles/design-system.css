@@ -1,0 +1,67 @@
+.sf-app {
+  --sf-bg:#101713;
+  --sf-surface:#19241e;
+  --sf-elevated:#223129;
+  --sf-border:#35493e;
+  --sf-text:#eaf2ed;
+  --sf-muted:#a5b8ad;
+  --sf-accent:#48d6a0;
+  --sf-on-accent:#09251a;
+  --sf-warning:#f4bb63;
+  --sf-on-warning:#2b1d08;
+  --sf-danger:#f17c82;
+  --sf-info:#83b6f4;
+  --sf-track:#344b3f;
+  --sf-chart-bar:#739b86;
+  --sf-radius:20px;
+  --sf-shadow:0 6px 24px rgb(0 0 0 / .10);
+  color-scheme:dark;
+  min-height:100vh;
+  min-height:100dvh;
+  background:var(--sf-bg);
+  color:var(--sf-text);
+  padding:env(safe-area-inset-top, 0px) max(clamp(12px,3vw,36px), env(safe-area-inset-right, 0px)) 28px max(clamp(12px,3vw,36px), env(safe-area-inset-left, 0px));
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.5;
+}
+.sf-app[data-theme="light"] {
+  --sf-bg:#f1f6f2;
+  --sf-surface:#fff;
+  --sf-elevated:#e8f1eb;
+  --sf-border:#c9d9cf;
+  --sf-text:#162b20;
+  --sf-muted:#50675a;
+  --sf-accent:#08754e;
+  --sf-on-accent:#fff;
+  --sf-warning:#855209;
+  --sf-on-warning:#fff;
+  --sf-danger:#ac2635;
+  --sf-info:#255fa7;
+  --sf-track:#d2e2d7; --sf-chart-bar:#56836b;
+  --sf-shadow:0 6px 24px rgb(29 54 39 / .06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:light) {
+  .sf-app[data-theme="system"] {
+    --sf-bg:#f1f6f2; --sf-surface:#fff; --sf-elevated:#e8f1eb;
+    --sf-border:#c9d9cf; --sf-text:#162b20; --sf-muted:#50675a;
+    --sf-accent:#08754e; --sf-on-accent:#fff;
+    --sf-warning:#855209; --sf-on-warning:#fff; --sf-danger:#ac2635;
+    --sf-info:#255fa7; --sf-track:#d2e2d7; --sf-chart-bar:#56836b;
+    --sf-shadow:0 6px 24px rgb(29 54 39 / .06);
+    color-scheme:light;
+  }
+}
+.sf-app > .sf-header, .sf-app > .sf-navbar, .sf-main {
+  width:100%;
+  max-width:1280px;
+  margin-inline:auto;
+  min-width:0;
+}
+.sf-app :focus-visible { outline:3px solid var(--sf-accent); outline-offset:3px; }
+.sf-app button:disabled { cursor:not-allowed; opacity:.55; }
+.sf-app a { -webkit-tap-highlight-color:transparent; }
+@media (max-width:760px) {
+  .sf-app { padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px)); }
+}
