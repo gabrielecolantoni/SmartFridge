@@ -58,7 +58,7 @@ export default function InventoryProductCard({
 
         <div className="inventory-product-info">
 
-          <p>
+          <p className="inventory-product-barcode">
             Barcode: {group.barcode || "Non disponibile"}
           </p>
 
