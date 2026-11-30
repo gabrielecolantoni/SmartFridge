@@ -1,0 +1,85 @@
+.catalog-page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+.catalog-metrics, .catalog-filters, .catalog-list, .catalog-nutrients {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.catalog-metrics > div, .catalog-nutrients > div, .catalog-item {
+  border: 1px solid #385341;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.catalog-metrics dd, .catalog-nutrients dd {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 6px 0 0;
+}
+.catalog-metrics dt, .catalog-nutrients dt, .catalog-metadata dt {
+  color: #b0c7ba;
+  font-size: .85rem;
+}
+.catalog-filters {
+  align-items: end;
+  margin: 16px 0;
+}
+.catalog-filters label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.catalog-filters input, .catalog-filters select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.catalog-filters select {
+  padding: 12px;
+  color: inherit;
+  background: #101b16;
+  border: 1px solid #446050;
+  border-radius: 10px;
+}
+.catalog-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.catalog-item h3, .catalog-item p {
+  margin: 0 0 8px;
+}
+.catalog-item button {
+  margin-top: auto;
+}
+.catalog-item .catalog-incomplete {
+  color: #f4d68a;
+}
+.catalog-metadata {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+}
+.catalog-metadata dd {
+  margin: 4px 0 0;
+}
+.catalog-page button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+@media (max-width: 600px) {
+  .catalog-metrics, .catalog-nutrients {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-list, .catalog-filters {
+    grid-template-columns: 1fr;
+  }
+}
