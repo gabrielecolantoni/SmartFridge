@@ -23,7 +23,7 @@
   flex-direction: column;
   gap: 8px;
   text-align: center;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
   padding: 12px;
 }
@@ -56,7 +56,7 @@
 }
 
 .consumption-history-card {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px;
   overflow-wrap: anywhere;
@@ -110,7 +110,7 @@
 
 .history-cancelled,
 .history-error {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 .history-view-selector {
@@ -138,7 +138,7 @@
 }
 
 .consumption-operation-card {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -165,15 +165,15 @@
 }
 
 .operation-status.active {
-  color: #a7dfb7;
+  color: var(--sf-success);
 }
 
 .operation-status.partially_cancelled {
-  color: #f4d68a;
+  color: var(--sf-warning);
 }
 
 .operation-status.cancelled {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 .operation-quantity {
@@ -193,7 +193,7 @@
 
 .operation-content {
   padding: 16px;
-  border-top: 1px solid #385341;
+  border-top: 1px solid var(--sf-border);
 }
 
 .operation-events {
@@ -207,7 +207,7 @@
   gap: 6px;
   padding: 12px;
   margin-bottom: 10px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 8px;
 }
 
@@ -229,7 +229,7 @@
   gap: 16px;
   padding: 16px;
   margin-bottom: 20px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
 }
 
@@ -307,9 +307,9 @@
   margin-top: 12px;
   padding: 10px;
   background: transparent;
-  border: 1px solid #d66b6b;
+  border: 1px solid var(--sf-danger);
   border-radius: 8px;
-  color: #ff9999;
+  color: var(--sf-danger);
   cursor: pointer;
 }
 
@@ -325,14 +325,14 @@
 .history-success {
   padding: 12px;
   margin-bottom: 16px;
-  background: #264e32;
+  background: var(--sf-elevated);
   border-radius: 8px;
-  color: #c8f5d0;
+  color: var(--sf-success);
 }
 
 
 .nutrition-summary {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 24px;
@@ -394,7 +394,7 @@
   gap: 6px;
   padding: 12px;
   text-align: center;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 8px;
 }
 
@@ -418,7 +418,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 8px;
   padding: 16px;
 }
@@ -446,7 +446,7 @@
 .nutrition-table th,
 .nutrition-table td {
   padding: 10px;
-  border-bottom: 1px solid #385341;
+  border-bottom: 1px solid var(--sf-border);
   text-align: right;
   white-space: nowrap;
 }
