@@ -141,46 +141,22 @@ export default function ConsumptionOperationCard({
 
         </div>
 
-        <p>Consumo automatico FEFO</p>
+        <p>Consumo automatico FEFO · {display.batches_used ?? "N/D"} lotti</p>
 
-        <div className="operation-quantity">
-
-          <strong>
-            {formatNumber(display.quantity_active)}
-            {" "}{display.unit}
-          </strong>
-
-          <span>Quantità consumata attiva</span>
-
+        <div className="history-card-primary">
+          <strong>{formatNumber(display.quantity_active)} {display.unit}</strong>
+          <span>{formatNumber(nutrition.kcal)} kcal</span>
         </div>
-
-        <p>
-          Consumo originale:{" "}
-          {formatNumber(display.quantity_consumed)}
-          {" "}{display.unit}
-        </p>
-
-        <p>
-          Lotti coinvolti: {display.batches_used}
-        </p>
-
-        <p>
-          Data: {formatDateTime(display.consumed_at)}
-        </p>
-
-        {!detail && (
-          <small>
-            Riepilogo basato sugli eventi
-            presenti nella cronologia.
-          </small>
-        )}
+        <p>Quantità attiva · {formatDateTime(display.consumed_at)}</p>
 
         <p>Visualizza dettaglio operazione</p>
 
       </summary>
 
       <div className="operation-content">
-
+        <p>Consumo originale: {formatNumber(display.quantity_consumed)} {display.unit}</p>
+        <p>Lotti coinvolti: {display.batches_used ?? "N/D"}</p>
+        {!detail && <small>Riepilogo basato sugli eventi presenti nella cronologia.</small>}
         <h4>Valori nutrizionali</h4>
 
         <div className="history-nutrition">

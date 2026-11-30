@@ -32,6 +32,9 @@ import {
 import NutritionSummary
   from "../components/NutritionSummary";
 
+import { groupHistoryByDay } from "../utils/historyPresentation";
+import { formatNutritionDate } from "../utils/nutritionUtils";
+import SfIcon from "../components/SfIcon";
 import "./ConsumptionsPage.css";
 
 function extractEvents(data) {
@@ -322,14 +325,14 @@ export default function ConsumptionsPage() {
 
       <div className="consumptions-header">
 
-        <h2>Cronologia consumi</h2>
+        <div><h2>Consumi e nutrizione</h2><p>Consulta i consumi registrati e il loro apporto nutrizionale.</p></div>
 
         <button
           type="button"
           onClick={refreshHistory}
           disabled={loading || cancelling}
         >
-          Aggiorna
+          <SfIcon name="refresh" size={18}/> Aggiorna
         </button>
 
       </div>
@@ -374,6 +377,9 @@ export default function ConsumptionsPage() {
 
       {!loading && !error && (
         <>
+          <h2 className="history-section-title">Cronologia consumi</h2>
+          <details className="history-overview-panel">
+            <summary>Statistiche della cronologia</summary>
           <div className="history-overview">
 
             <div>
@@ -409,6 +415,7 @@ export default function ConsumptionsPage() {
             </div>
 
           </div>
+          </details>
 
           <ConsumptionFilters
             filters={filters}
@@ -458,78 +465,37 @@ export default function ConsumptionsPage() {
 
           </label>
 
-          <p className="history-results">
+          <p className="history-results" role="status">
             {viewMode === "operations"
               ? `Risultati: ${visibleOperations.length} di ${operations.length} operazioni`
               : `Risultati: ${visibleEvents.length} di ${events.length} eventi`}
           </p>
 
-          {(
-            viewMode === "operations"
-              ? visibleOperations.length
-              : visibleEvents.length
-          ) === 0 && (
-            <p>Nessun consumo da visualizzare.</p>
+          {!filterError && (viewMode === "operations" ? visibleOperations.length : visibleEvents.length) === 0 && (
+            <p className="history-empty">Nessun consumo corrispondente ai filtri selezionati.</p>
           )}
 
-          {!filterError && (
-            viewMode === "operations"
-              ? visibleOperations.length
-              : visibleEvents.length
-          ) === 0 && (
-            <p>
-              Nessun consumo corrispondente
-              ai filtri selezionati.
-            </p>
-          )}
-
-          {viewMode === "operations" ? (
-
-            <div className="history-operation-grid">
-
-              {visibleOperations.map(operation =>
-                operation.type === "fefo" ? (
-
-                  <ConsumptionOperationCard
-                    key={`${operation.key}-${refreshVersion}`}
-                    operation={operation}
-                    showCancelled={showCancelled}
-                    onCancelEvent={handleCancelEvent}
-                    onCancelOperation={handleCancelOperation}
-                    cancelBusy={cancelling}
-                  />
-
-                ) : (
-
-                  <ConsumptionHistoryCard
-                    key={operation.key}
-                    event={operation.events[0]}
-                    onCancelEvent={handleCancelEvent}
-                    cancelBusy={cancelling}
-                  />
-
-                )
-              )}
-
-            </div>
-
-          ) : (
-
-            <div className="history-grid">
-
-              {visibleEvents.map(event => (
-                <ConsumptionHistoryCard
-                  key={getEventId(event)}
-                  event={event}
-                  onCancelEvent={handleCancelEvent}
-                  cancelBusy={cancelling}
-                />
-              ))}
-
-            </div>
-
-          )}
-
+          {!filterError && groupHistoryByDay(viewMode === "operations" ? visibleOperations : visibleEvents).map(({date, entries}) => (
+            <section className="history-day" key={date ?? "unknown"}>
+              <h3>{date ? formatNutritionDate(date) : "Data non disponibile"}</h3>
+              <div className={viewMode === "operations" ? "history-operation-grid" : "history-grid"}>
+                {viewMode === "operations" ? entries.map(operation =>
+                  operation.type === "fefo" ? (
+                    <ConsumptionOperationCard key={`${operation.key}-${refreshVersion}`}
+                      operation={operation} showCancelled={showCancelled}
+                      onCancelEvent={handleCancelEvent} onCancelOperation={handleCancelOperation}
+                      cancelBusy={cancelling} />
+                  ) : (
+                    <ConsumptionHistoryCard key={operation.key} event={operation.events[0]}
+                      onCancelEvent={handleCancelEvent} cancelBusy={cancelling} />
+                  )
+                ) : entries.map(event => (
+                  <ConsumptionHistoryCard key={getEventId(event)} event={event}
+                    onCancelEvent={handleCancelEvent} cancelBusy={cancelling} />
+                ))}
+              </div>
+            </section>
+          ))}
 
         </>
       )}

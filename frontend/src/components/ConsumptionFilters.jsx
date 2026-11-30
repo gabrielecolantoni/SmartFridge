@@ -1,4 +1,5 @@
 
+import { useId, useState } from "react";
 import {
   getDateRange
 } from "../utils/consumptionFilters";
@@ -26,6 +27,9 @@ export default function ConsumptionFilters({
 }) {
 
   const dateRange = getDateRange(filters);
+  const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+  const count = Number(filters.period !== "all") + Number(filters.type !== "all") + Number(filters.status !== "all") + Number(filters.sortBy !== "date_desc");
 
   return (
     <section className="consumption-filters">
@@ -45,6 +49,10 @@ export default function ConsumptionFilters({
         />
       </label>
 
+      <button type="button" className="history-filter-toggle" aria-expanded={expanded} aria-controls={panelId} onClick={() => setExpanded(value => !value)}>
+        {expanded ? "Nascondi filtri" : "Mostra filtri"}{count ? ` (${count} attivi)` : ""}
+      </button>
+      <div id={panelId} className={"history-advanced-filters" + (expanded ? " is-expanded" : "")}>
       <div className="history-period-filter">
 
         <span>Periodo</span>
@@ -191,6 +199,7 @@ export default function ConsumptionFilters({
 
       </div>
 
+      </div>
       {filterError && (
         <p className="history-error" role="alert">
           {filterError}

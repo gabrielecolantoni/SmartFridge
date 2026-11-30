@@ -14,7 +14,7 @@ import {
   formatNutritionNumber,
   formatNutritionDate,
   countCalendarDays,
-  calculateDailyAverage
+  calculateDailyAverage, getMacroDistribution, buildDailySeries, getNutritionValue
 } from "../utils/nutritionUtils";
 
 const periods = [
@@ -172,6 +172,13 @@ export default function NutritionSummary({
       .map(day => day.date)
   ).size;
 
+  const macros = getMacroDistribution(summary?.totals);
+  const showDistribution = macros.every(macro => macro.percentage !== null);
+  const chartDays = summary && numberOfDays > 1 && numberOfDays <= 31 ? buildDailySeries(daily, start, end) : [];
+  const maxEnergy = Math.max(1, ...chartDays.map(day => getNutritionValue(day.kcal) ?? 0));
+  const [selectedDate, setSelectedDate] = useState(null);
+  const selectedDay = chartDays.find(day => day.date === selectedDate) ?? chartDays.at(-1);
+
   return (
     <section className="nutrition-summary">
 
@@ -265,6 +272,8 @@ export default function NutritionSummary({
 
         <>
 
+          <details className="nutrition-statistics">
+            <summary>Statistiche del periodo</summary>
           <div className="nutrition-overview">
 
             <div>
@@ -286,6 +295,8 @@ export default function NutritionSummary({
 
           </div>
 
+          </details>
+
           {summary.events === 0 && (
             <p>
               Nessun consumo attivo registrato
@@ -293,11 +304,21 @@ export default function NutritionSummary({
             </p>
           )}
 
-          <h3>Totali nutrizionali</h3>
-
+          <h3>Totali del periodo</h3>
+          <div className="nutrition-energy-hero">
+            <div className="nutrition-energy-copy">
+              <span>Energia registrata</span>
+              <strong>{formatNutritionNumber(summary.totals.kcal)} kcal</strong>
+              {numberOfDays > 1 && <small>Media giornaliera: {formatNutritionNumber(calculateDailyAverage(summary.totals.kcal, numberOfDays))} kcal</small>}
+            </div>
+            {showDistribution && <div className="nutrition-macro-donut" aria-hidden="true" style={{
+              "--protein-end": macros[0].percentage + "%",
+              "--carbs-end": macros[0].percentage + macros[1].percentage + "%"
+            }}><span>Macro</span></div>}
+          </div>
           <div className="nutrition-total-grid">
 
-            {nutrients.map(nutrient => {
+            {nutrients.filter(nutrient => nutrient.key !== "kcal").map(nutrient => {
 
               const total =
                 summary.totals[nutrient.key];
@@ -324,12 +345,13 @@ export default function NutritionSummary({
                     {" "}{nutrient.unit}
                   </strong>
 
-                  <small>
+                  {showDistribution && <small>{formatNutritionNumber(macros.find(macro => macro.key === nutrient.key)?.percentage)}% dell'energia stimata dai macro</small>}
+                  {numberOfDays > 1 && <small>
                     Media giornaliera registrata:
                     {" "}
                     {formatNutritionNumber(average)}
                     {" "}{nutrient.unit}
-                  </small>
+                  </small>}
 
                 </div>
 
@@ -346,7 +368,36 @@ export default function NutritionSummary({
             possono rendere i totali incompleti.
           </p>
 
-          <h3>Dettaglio giornaliero</h3>
+          {showDistribution && <p className="nutrition-note">Distribuzione energetica stimata dai macronutrienti (4-4-9), non un obiettivo calorico.</p>}
+
+          {chartDays.length > 0 && (
+            <section className="nutrition-trend">
+              <h3>Andamento giornaliero</h3>
+              <p className="nutrition-chart-selected" aria-live="polite">
+                {formatNutritionDate(selectedDay?.date)}: {formatNutritionNumber(selectedDay?.kcal)} kcal
+                {selectedDay?.hasData === false ? " · Nessun dato giornaliero" : ""}
+              </p>
+              <div className="nutrition-chart-scroll">
+                <div className="nutrition-chart" style={{"--chart-days": chartDays.length}}>
+                  {chartDays.map(day => {
+                    const value = getNutritionValue(day.kcal);
+                    return <button key={day.date} type="button" className={"nutrition-chart-day" + (day.date === selectedDay?.date ? " active" : "")}
+                      aria-pressed={day.date === selectedDay?.date}
+                      aria-label={formatNutritionDate(day.date) + ": " + formatNutritionNumber(value) + " kcal"}
+                      onClick={() => setSelectedDate(day.date)}>
+                      <span className="nutrition-chart-track"><span className={"nutrition-chart-bar" + (value === null ? " missing" : "")} style={{height: value === null ? "0%" : value / maxEnergy * 100 + "%"}}/></span>
+                      <small>{day.date.slice(8)}/{day.date.slice(5,7)}</small>
+                      {value === null && <small>N/D</small>}
+                    </button>;
+                  })}
+                </div>
+              </div>
+              <p className="nutrition-note">Seleziona un giorno per leggere il valore. N/D indica un dato non disponibile.</p>
+            </section>
+          )}
+          {numberOfDays > 31 && <p className="nutrition-note">Per visualizzare il grafico seleziona un periodo di massimo 31 giorni. Il dettaglio completo resta disponibile qui sotto.</p>}
+          <details className="nutrition-daily-detail">
+            <summary>Dettaglio giornaliero ({daily.length} giorni restituiti)</summary>
 
           {daily.length === 0 ? (
 
@@ -402,6 +453,7 @@ export default function NutritionSummary({
             </div>
 
           )}
+          </details>
 
         </>
       )}
