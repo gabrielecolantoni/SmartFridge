@@ -1,0 +1,7 @@
+.pwa-banner {display:grid;gap:8px;margin:0 0 12px;padding:14px;border:1px solid var(--sf-warning);border-radius:14px;background:var(--sf-surface);font-size:.86rem;}
+.pwa-banner strong {color:var(--sf-warning);}
+.pwa-banner span {color:var(--sf-muted);}
+.pwa-banner button {justify-self:start;min-height:44px;}
+.pwa-settings {max-width:860px;margin-inline:auto;}
+.pwa-settings button {min-height:44px;}
+.pwa-settings small {display:block;margin-top:8px;}

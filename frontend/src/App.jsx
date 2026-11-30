@@ -10,6 +10,7 @@ import {
 
 import "./App.css";
 import Navbar from "./components/Navbar";
+import PwaStatus from "./components/PwaStatus";
 
 import DashboardPage from "./pages/DashboardPage";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
@@ -61,6 +62,7 @@ function AppShell() {
       }}>Vai al contenuto</a>
       <Navbar dashboard={dashboard} theme={theme} onThemeChange={changeTheme} />
       <main id="sf-content" className="sf-main" ref={mainRef} tabIndex={-1} aria-label={PAGE_TITLES[pathname] || "Contenuto"}>
+        <PwaStatus showSettings={pathname === "/settings"} />
         <RouteErrorBoundary key={pathname}>
           <Suspense fallback={<p className="sf-route-status" role="status">Caricamento pagina...</p>}>
 
