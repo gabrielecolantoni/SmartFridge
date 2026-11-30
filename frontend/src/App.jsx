@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   useLocation,
   BrowserRouter,
@@ -11,7 +11,8 @@ import {
 import Navbar from "./components/Navbar";
 
 import DashboardPage from "./pages/DashboardPage";
-import ScannerPage from "./pages/ScannerPage";
+import RouteErrorBoundary from "./components/RouteErrorBoundary";
+import "./pages/ScannerPage.css";
 import CatalogPage from "./pages/CatalogPage";
 import InventoryPage from "./pages/InventoryPage";
 import ConsumptionsPage from "./pages/ConsumptionsPage";
@@ -23,6 +24,9 @@ import { AlertsProvider } from "./context/AlertsContext";
 import "./App.css";
 import "./styles/design-system.css";
 
+const ScannerPage = lazy(() => import("./pages/ScannerPage"));
+const PAGE_TITLES = { "/": "Home", "/scanner": "Scanner", "/inventory": "Inventario", "/consumptions": "Consumi", "/catalog": "Catalogo", "/alerts": "Notifiche", "/settings": "Impostazioni" };
+
 const THEME_KEY = "smartfridge_dashboard_theme";
 function readTheme() {
   try {
@@ -31,16 +35,34 @@ function readTheme() {
   } catch { return "dark"; }
 }
 function AppShell() {
-  const dashboard = useLocation().pathname === "/";
+  const { pathname } = useLocation();
+  const dashboard = pathname === "/";
+  const mainRef = useRef(null);
+  const previousPath = useRef(pathname);
+  useEffect(() => {
+    document.title = (PAGE_TITLES[pathname] || "Home") + " · SmartFridge";
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      window.scrollTo(0, 0);
+      mainRef.current?.focus({ preventScroll: true });
+    }
+  }, [pathname]);
   const [theme, setTheme] = useState(readTheme);
   function changeTheme(value) {
     setTheme(value);
     try { localStorage.setItem(THEME_KEY, value); } catch { /* preference is session-only */ }
   }
   return (
-    <div className="app sf-app" data-theme={dashboard ? theme : "dark"}>
+    <div className="app sf-app" data-theme={theme}>
+      <a className="sf-skip-link" href="#sf-content" onClick={event => {
+        event.preventDefault();
+        mainRef.current?.focus();
+        mainRef.current?.scrollIntoView({ block: "start" });
+      }}>Vai al contenuto</a>
       <Navbar dashboard={dashboard} theme={theme} onThemeChange={changeTheme} />
-      <main className="sf-main">
+      <main id="sf-content" className="sf-main" ref={mainRef} tabIndex={-1} aria-label={PAGE_TITLES[pathname] || "Contenuto"}>
+        <RouteErrorBoundary key={pathname}>
+          <Suspense fallback={<p className="sf-route-status" role="status">Caricamento pagina...</p>}>
 
             <Routes>
 
@@ -85,6 +107,8 @@ function AppShell() {
               />
 
             </Routes>
+          </Suspense>
+        </RouteErrorBoundary>
       </main>
     </div>
   );
