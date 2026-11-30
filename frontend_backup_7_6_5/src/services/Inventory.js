@@ -13,3 +13,13 @@ export function createInventoryBatch(payload) {
     body: payload
   });
 }
+
+export function updateInventoryBatch(batchId, payload) {
+  return apiRequest(
+    `/inventory/${encodeURIComponent(batchId)}`,
+    {
+      method: "PATCH",
+      body: payload
+    }
+  );
+}
