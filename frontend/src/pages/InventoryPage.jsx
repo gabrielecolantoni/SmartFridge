@@ -15,7 +15,8 @@ import InventoryEditForm from "../components/InventoryEditForm";
 import ConsumptionForm from "../components/ConsumptionForm";
 import ConsumptionResult from "../components/ConsumptionResult";
 
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
+import SfIcon from "../components/SfIcon";
 
 import "./InventoryPage.css";
 
@@ -182,15 +183,19 @@ export default function InventoryPage() {
     <section className="inventory-page">
 
       <div className="inventory-page-header">
-        <h2>Inventario</h2>
+        <div><h2>Inventario</h2><p>Gestisci le tue scorte e i consumi.</p></div>
+        <div className="inventory-header-actions">
+          <Link className="inventory-add-link" to="/scanner"><SfIcon name="scan" size={18}/> Aggiungi</Link>
 
         <button
           type="button"
           onClick={refreshInventory}
           disabled={loading || operationInProgress}
         >
+          <SfIcon name="refresh" size={18}/>
           {loading ? "Caricamento..." : "Aggiorna"}
         </button>
+        </div>
       </div>
 
 
@@ -283,7 +288,7 @@ export default function InventoryPage() {
 
           </div>
 
-          <p className="inventory-results">
+          <p className="inventory-results" role="status">
             Risultati: {visibleProducts.length} prodotti /{" "}
             {visibleBatches.length} di {batches.length} lotti
           </p>
@@ -314,6 +319,15 @@ export default function InventoryPage() {
       )}
 
       
+      {!loading && !error && visibleBatches.length === 0 && (
+        <div className="inventory-empty-state">
+          <SfIcon name="box" size={32}/>
+          <h3>{batches.length === 0 ? "Inventario vuoto" : "Nessun lotto corrispondente"}</h3>
+          <p>{batches.length === 0 ? "Aggiungi il tuo primo alimento." : "Modifica i filtri o mostra i lotti esauriti."}</p>
+          {batches.length === 0 ? <Link className="inventory-add-link" to="/scanner">Aggiungi un alimento</Link> : <button type="button" onClick={resetFilters}>Ripristina filtri</button>}
+        </div>
+      )}
+
       {!loading && !error && (
 
         viewMode === "products" ? (
