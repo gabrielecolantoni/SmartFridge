@@ -58,7 +58,7 @@ async function walk(dir, prefix="") {
   return result;
 }
 const assets=(await walk(join(root,"assets"),"assets/")).sort();
-const paths=["manifest.webmanifest","offline.html","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png",...assets];
+const paths=["favicon.svg","manifest.webmanifest","offline.html","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png",...assets];
 const hash=createHash("sha256").update(template);
 for(const path of ["index.html",...paths]) hash.update(path).update(await readFile(join(root,path)));
 const id=hash.digest("hex").slice(0,20);
