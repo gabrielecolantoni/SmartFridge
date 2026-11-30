@@ -11,6 +11,7 @@ import {
 import "../App.css";
 
 import InventoryAddForm from "../components/InventoryAddForm";
+import BarcodeFreeProducts from "../components/BarcodeFreeProducts";
 const CAMERA_STORAGE_KEY = "smartfridge_camera_id";
 
 import {
@@ -28,21 +29,38 @@ export default function ScannerPage() {
   const lookupRef = useRef(false);
   const creationRef = useRef(false);
   const [creationBusy, setCreationBusy] = useState(false);
+  const [showBarcodeFree, setShowBarcodeFree] = useState(false);
 
   function handleCreationBusy(busy) {
     creationRef.current = busy;
     setCreationBusy(busy);
   }
 
-  function handleProductCreated(created) {
-    setProduct({ ...created, nutrition: {
-      kcal: created.kcal_100g,
-      protein: created.protein_100g,
-      carbs: created.carbs_100g,
-      fat: created.fat_100g
+  function showCatalogProduct(selected, feedback) {
+    setProduct({ ...selected, nutrition: {
+      kcal: selected.kcal_100g,
+      protein: selected.protein_100g,
+      carbs: selected.carbs_100g,
+      fat: selected.fat_100g
     }});
+    setBarcode(selected.barcode ?? "");
     setUnknownBarcode(null);
-    setMessage("Prodotto salvato! Ora puoi aggiungere un lotto.");
+    setShowBarcodeFree(false);
+    setMessage(feedback);
+  }
+
+  function handleProductCreated(created) {
+    showCatalogProduct(created, "Prodotto salvato! Ora puoi aggiungere un lotto.");
+  }
+
+  function openBarcodeFree() {
+    if (lookupRef.current || creationRef.current) return;
+    stopScanner();
+    setBarcode("");
+    setProduct(null);
+    setUnknownBarcode(null);
+    setMessage("");
+    setShowBarcodeFree(true);
   }
 
   const [scanning, setScanning] = useState(false);
@@ -146,6 +164,7 @@ export default function ScannerPage() {
 
     lookupRef.current = true;
 
+    setShowBarcodeFree(false);
     setUnknownBarcode(null);
     stopScanner();
 
@@ -219,6 +238,7 @@ export default function ScannerPage() {
     setBarcode("");
     setProduct(null);
     setUnknownBarcode(null);
+    setShowBarcodeFree(false);
     setMessage("Avvio della fotocamera...");
 
     scanningRef.current = true;
@@ -486,9 +506,23 @@ async function loadCameras() {
           </div>
         </form>
 
+        <button type="button" disabled={loading || creationBusy || showBarcodeFree}
+          onClick={openBarcodeFree}>
+          Prodotto senza barcode
+        </button>
+
         {loading && <p>Ricerca prodotto...</p>}
         {message && <p role="status">{message}</p>}
       </section>
+
+      {showBarcodeFree && (
+        <BarcodeFreeProducts
+          onSelect={selected => showCatalogProduct(selected, "Prodotto selezionato. Ora puoi aggiungere un lotto.")}
+          onCreated={handleProductCreated}
+          onClose={() => setShowBarcodeFree(false)}
+          onBusyChange={handleCreationBusy}
+        />
+      )}
 
       {product && (
         <section className="panel product">
@@ -502,7 +536,7 @@ async function loadCameras() {
           <div>
             <h2>{product.name}</h2>
             <p>{product.brand || "Marca non disponibile"}</p>
-            <p>Barcode: {product.barcode}</p>
+            <p>Barcode: {product.barcode ?? "Non presente"}</p>
           </div>
 
           <h3>
