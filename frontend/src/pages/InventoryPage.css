@@ -19,20 +19,20 @@
 }
 
 .inventory-stat {
-  background: #20372b;
-  border: 1px solid #385341;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px 8px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   text-align: center;
-  color: #f5f8f5;
+  color: var(--sf-text);
 }
 
 .inventory-stat span {
   font-size: 0.8rem;
-  color: #b9d5bf;
+  color: var(--sf-muted);
 }
 
 .inventory-stat strong {
@@ -59,11 +59,11 @@
 }
 
 .inventory-batch-card {
-  background: #20372b;
-  border: 1px solid #385341;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px;
-  color: #f5f8f5;
+  color: var(--sf-text);
 }
 
 .inventory-batch-header {
@@ -80,8 +80,8 @@
 }
 
 .inventory-batch-location {
-  background: #345741;
-  color: #d5e8da;
+  background: var(--sf-elevated);
+  color: var(--sf-text);
   padding: 5px 9px;
   border-radius: 6px;
   font-size: 0.75rem;
@@ -90,7 +90,7 @@
 
 .inventory-batch-id {
   font-size: 0.8rem;
-  color: #b9d5bf;
+  color: var(--sf-muted);
 }
 
 .inventory-batch-quantity {
@@ -102,12 +102,12 @@
 
 .inventory-batch-quantity strong {
   font-size: 1.6rem;
-  color: #a7dfb7;
+  color: var(--sf-text);
 }
 
 .inventory-batch-quantity span {
   font-size: 0.85rem;
-  color: #b9d5bf;
+  color: var(--sf-muted);
 }
 
 .inventory-batch-details {
@@ -117,15 +117,15 @@
 
 .inventory-batch-empty {
   display: inline-block;
-  background: #493b2b;
-  color: #f4d6a2;
+  background: var(--sf-elevated);
+  color: var(--sf-warning);
   border-radius: 6px;
   padding: 6px 10px;
 }
 
 .inventory-error {
-  background: #542b2b;
-  color: #ffd5d5;
+  background: var(--sf-elevated);
+  color: var(--sf-danger);
   padding: 12px;
   border-radius: 8px;
 }
@@ -194,10 +194,10 @@
 }
 
 .inventory-product-card {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
-  background: #20372b;
-  color: #f5f8f5;
+  background: var(--sf-surface);
+  color: var(--sf-text);
   overflow: hidden;
 }
 
@@ -246,27 +246,27 @@
   display: grid;
   gap: 12px;
   padding: 16px;
-  border-top: 1px solid #385341;
+  border-top: 1px solid var(--sf-border);
 }
 
 .expiry-status.expired {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 .expiry-status.expiring_today {
-  color: #ffb078;
+  color: var(--sf-warning);
 }
 
 .expiry-status.expiring_soon {
-  color: #f4d68a;
+  color: var(--sf-warning);
 }
 
 .expiry-status.ok {
-  color: #a7dfb7;
+  color: var(--sf-success);
 }
 
 .inventory-edit-form {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 20px;
@@ -314,14 +314,14 @@
 .inventory-update-success {
   padding: 12px;
   border-radius: 8px;
-  background: #264e32;
-  color: #c8f5d0;
+  background: var(--sf-elevated);
+  color: var(--sf-success);
 }
 
 
 .consumption-form,
 .consumption-result {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 20px;
@@ -387,10 +387,76 @@
   flex-direction: column;
   gap: 6px;
   padding: 12px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 8px;
 }
 
 .consumption-nutrition span {
   font-size: 0.85rem;
+}
+
+
+/* Inventory: neutral surfaces and a compact mobile toolbar. */
+.inventory-page { min-width:0; }
+.inventory-page-header { flex-wrap:wrap; }
+.inventory-page-header h2 { font-size:clamp(1.6rem,3vw,2.2rem); margin:0; letter-spacing:-.04em; }
+.inventory-page-header p { color:var(--sf-muted); margin:4px 0 0; font-size:.9rem; }
+.inventory-header-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.inventory-header-actions button,.inventory-add-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; }
+.inventory-add-link { background:var(--sf-accent); color:var(--sf-on-accent); text-decoration:none; padding:10px 14px; border-radius:11px; font-weight:650; }
+.inventory-stat { border-radius:var(--sf-radius); box-shadow:var(--sf-shadow); min-width:0; }
+.inventory-stat strong { font-variant-numeric:tabular-nums; }
+.inventory-filters { padding:16px; border:1px solid var(--sf-border); background:var(--sf-surface); border-radius:var(--sf-radius); grid-template-columns:1fr; gap:10px; }
+.inventory-filters label { margin:0; color:var(--sf-muted); font-size:.85rem; }
+.inventory-filters input,.inventory-filters select,.inventory-edit-form select,.consumption-form select { min-height:44px; border:1px solid var(--sf-border); border-radius:10px; }
+.inventory-advanced-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; min-width:0; }
+.sf-app .inventory-filter-toggle { display:none; }
+.inventory-view-selector { padding:4px; background:var(--sf-surface); border:1px solid var(--sf-border); border-radius:13px; gap:4px; }
+.inventory-page .inventory-view-selector button { min-height:44px; opacity:1; color:var(--sf-muted); background:transparent; }
+.inventory-page .inventory-view-selector button.active { outline:none; background:var(--sf-elevated); color:var(--sf-accent); }
+.inventory-results { color:var(--sf-muted); }
+.inventory-show-empty { min-height:44px; font-size:.88rem; }
+.inventory-show-empty input { flex:0 0 auto; }
+.inventory-product-card,.inventory-batch-card { border-radius:var(--sf-radius); min-width:0; box-shadow:var(--sf-shadow); }
+.inventory-product-summary { padding:18px; list-style:none; }
+.inventory-product-summary::-webkit-details-marker { display:none; }
+.inventory-product-header h3 { font-size:1.04rem; line-height:1.4; }
+.inventory-product-header > span { color:var(--sf-muted); }
+.inventory-product-info p { margin:5px 0; }
+.inventory-product-quantities { font-variant-numeric:tabular-nums; letter-spacing:-.035em; }
+.inventory-expand-label { color:var(--sf-accent); font-weight:600; }
+.inventory-expand-label::after { content:"  ⌄"; }
+.inventory-product-card[open] .inventory-expand-label::after { content:"  ⌃"; }
+.inventory-product-batches { background:var(--sf-bg); }
+.inventory-batch-location { white-space:normal; overflow-wrap:anywhere; max-width:45%; }
+.inventory-batch-quantity strong { color:var(--sf-text); overflow-wrap:anywhere; }
+.inventory-page .inventory-consume-button { background:var(--sf-accent); color:var(--sf-on-accent); min-height:44px; }
+.inventory-page .inventory-edit-button { border:1px solid var(--sf-border); min-height:44px; }
+.inventory-edit-form,.consumption-form,.consumption-result,.inventory-empty-state { background:var(--sf-surface); border:1px solid var(--sf-border); border-radius:var(--sf-radius); padding:18px; }
+.inventory-empty-state { text-align:center; color:var(--sf-muted); }
+.inventory-empty-state h3 { color:var(--sf-text); }
+.inventory-page .expiry-status.expired { color:var(--sf-danger); }
+.inventory-page .expiry-status.expiring_today,.inventory-page .expiry-status.expiring_soon { color:var(--sf-warning); }
+.inventory-page .expiry-status.ok { color:var(--sf-success); }
+.inventory-page .expiry-status.no_expiry { color:var(--sf-muted); }
+.inventory-batch-details p { margin:5px 0; }
+@media (min-width:1000px) {
+  .inventory-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+}
+@media (max-width:760px) {
+  .inventory-page-header { margin-bottom:12px; }
+  .inventory-page-header p { font-size:.82rem; }
+  .inventory-overview { gap:6px; margin-bottom:12px; }
+  .inventory-stat { padding:10px 4px; gap:4px; border-radius:12px; }
+  .inventory-stat span { font-size:.69rem; }
+  .inventory-stat strong { font-size:1.4rem; }
+  .inventory-filters { padding:12px; margin-bottom:10px; }
+  .sf-app .inventory-filter-toggle { display:block; min-height:44px; }
+  .inventory-advanced-filters { grid-template-columns:1fr; }
+  .inventory-advanced-filters:not(.is-expanded) { display:none; }
+  .inventory-product-grid,.inventory-batch-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .inventory-product-summary { padding:14px; }
+  .inventory-product-info .inventory-product-barcode { display:none; }
+  .inventory-product-quantities { font-size:1.35rem; margin:8px 0; }
+  .inventory-product-batches { padding:10px; }
 }

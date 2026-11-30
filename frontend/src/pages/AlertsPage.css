@@ -43,7 +43,7 @@
   gap: 8px;
   padding: 12px;
   text-align: center;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
 }
 
@@ -61,18 +61,18 @@
 }
 
 .alert-card {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
   padding: 16px;
   overflow-wrap: anywhere;
 }
 
 .alert-card.unread {
-  border-left: 4px solid #d6a044;
+  border-left: 4px solid var(--sf-warning);
 }
 
 .alert-card.expired {
-  border-left-color: #d66b6b;
+  border-left-color: var(--sf-danger);
 }
 
 .alert-card.resolved {
@@ -95,17 +95,17 @@
   width: 9px;
   height: 9px;
   flex-shrink: 0;
-  background: #d6a044;
+  background: var(--sf-warning);
   border-radius: 50%;
 }
 
 .alert-card.active.expired .alert-message {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 .alert-card.active.expiring_today .alert-message,
 .alert-card.active.expiring_soon .alert-message {
-  color: #f4d68a;
+  color: var(--sf-warning);
 }
 
 .alert-card-actions > * {
@@ -118,9 +118,9 @@
 }
 
 .alerts-success {
-  color: #a7dfb7;
+  color: var(--sf-success);
 }
 
 .alerts-error {
-  color: #ff9999;
+  color: var(--sf-danger);
 }

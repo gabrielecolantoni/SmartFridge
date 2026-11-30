@@ -15,7 +15,7 @@ import QuickActions
   from "../components/dashboard/QuickActions";
 
 import {
-  formatNutritionDate
+  formatNutritionDate, formatNutritionNumber
 } from "../utils/nutritionUtils";
 
 import ExpiryOverview
@@ -39,6 +39,7 @@ import DailyNutrition
   from "../components/dashboard/DailyNutrition";
 
 import SfIcon from "../components/SfIcon";
+import DashboardWidget from "../components/dashboard/DashboardWidget";
 import "./DashboardPage.css";
 
 function validateDashboard(data) {
@@ -160,8 +161,8 @@ export default function DashboardPage() {
         <div>
 
           <span className="dashboard-eyebrow">LA TUA DISPENSA DIGITALE</span>
-          <h2>La tua cucina, sotto controllo.</h2>
-          <p>Inventario, scadenze e nutrizione in un unico posto.</p>
+          <h2><span className="dashboard-desktop-title">La tua cucina, sotto controllo.</span><span className="dashboard-mobile-title">Panoramica</span></h2>
+          <p className="dashboard-intro">Inventario, scadenze e nutrizione in un unico posto.</p>
 
           {inventory?.today && (
             <p>
@@ -221,25 +222,52 @@ export default function DashboardPage() {
         </p>
       )}
 
+      {!loading && !error && inventory && (
+        <section className="dashboard-mobile-summary" aria-label="Riepilogo inventario e scadenze">
+          <h3>In breve</h3>
+          <div className="dashboard-compact-grid">
+            {[
+              ["Prodotti", inventory.total_products, ""],
+              ["Lotti attivi", inventory.total_batches, ""],
+              ["Scaduti da verificare", inventory.expiry_counts?.expired, "danger"],
+              ["Scadono oggi", inventory.expiry_counts?.expiring_today, "warning"],
+              [`Entro ${warningDays} giorni (da domani)`, inventory.expiry_counts?.expiring_soon, "warning"]
+            ].map(([label, value, tone]) => (
+              <div className={"dashboard-compact-metric " + tone} key={label}>
+                <span>{label}</span>
+                <strong>{formatNutritionNumber(value)}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <h3 className="dashboard-mobile-details-heading">Approfondimenti</h3>
       <div className="dashboard-bento">
         <div className="bento-quick"><QuickActions /></div>
         {!loading && !error && inventory && (
-          <div className="bento-inventory"><InventoryOverview inventory={inventory} /></div>
+          <DashboardWidget className="bento-inventory" title="Inventario">
+            <InventoryOverview inventory={inventory} />
+          </DashboardWidget>
         )}
-        <div className="bento-alerts"><AlertsOverview /></div>
-        <div className="bento-expiry">
+        <DashboardWidget className="bento-alerts" title="Notifiche">
+          <AlertsOverview />
+        </DashboardWidget>
+        <DashboardWidget className="bento-expiry" title="Scadenze e soglia di avviso">
           <ExpiryOverview warningDays={warningDays}
             onWarningDaysChange={handleWarningDaysChange} refreshVersion={refreshVersion} />
-        </div>
-        <div className="bento-recommendations">
+        </DashboardWidget>
+        <DashboardWidget className="bento-recommendations" title="Da utilizzare prima">
           <Recommendations warningDays={warningDays} refreshVersion={refreshVersion} />
-        </div>
+        </DashboardWidget>
         {!loading && !error && inventory && (
-          <div className="bento-locations">
+          <DashboardWidget className="bento-locations" title="Frigo e dispensa">
             <LocationOverview locations={inventory.locations} totalBatches={inventory.total_batches} />
-          </div>
+          </DashboardWidget>
         )}
-        <div className="bento-nutrition"><DailyNutrition refreshVersion={refreshVersion} /></div>
+        <DashboardWidget className="bento-nutrition" title="Nutrizione e andamento settimanale">
+          <DailyNutrition refreshVersion={refreshVersion} />
+        </DashboardWidget>
       </div>
 
     </section>

@@ -762,3 +762,46 @@
   .dashboard-bento:not(:has(.bento-inventory)) .bento-alerts,
   .dashboard-bento:not(:has(.bento-locations)) .bento-nutrition { grid-column:1/-1; }
 }
+
+
+/* Compact mobile Home, full desktop Bento. Widget state and requests are preserved. */
+.dashboard-mobile-summary,.dashboard-mobile-details-heading,.dashboard-page button.dashboard-widget-toggle { display:none; }
+.dashboard-widget-content { min-width:0; height:100%; }
+.dashboard-page .expiry-metric.ok strong { color:var(--sf-success); }
+.daily-macro.fat { border-top-color:var(--sf-success); }
+.daily-donut { background:conic-gradient(var(--sf-info) 0 var(--protein-end), var(--sf-warning) var(--protein-end) var(--carbs-end), var(--sf-success) var(--carbs-end) 100%); }
+.daily-energy strong { color:var(--sf-text); }
+@media (max-width:760px) {
+  .dashboard-header { flex-direction:row; align-items:center; flex-wrap:wrap; padding:16px; }
+  .dashboard-header h2 { font-size:1.55rem; }
+  .dashboard-header .dashboard-eyebrow { font-size:.65rem; }
+  .dashboard-header p { font-size:.85rem; }
+  .dashboard-header button { padding:9px 13px; font-size:.8rem; }
+  .dashboard-last-update { margin-bottom:12px; }
+  .dashboard-mobile-summary { display:block; margin:0 0 16px; }
+  .dashboard-mobile-summary h3,.dashboard-mobile-details-heading { font-size:.95rem; margin:0 0 9px; }
+  .dashboard-compact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .dashboard-compact-metric { background:var(--sf-surface); border:1px solid var(--sf-border); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .dashboard-compact-metric:last-child { grid-column:1/-1; flex-direction:row; justify-content:space-between; align-items:center; }
+  .dashboard-compact-metric span { color:var(--sf-muted); font-size:.77rem; overflow-wrap:anywhere; }
+  .dashboard-compact-metric strong { font-size:1.55rem; font-variant-numeric:tabular-nums; }
+  .dashboard-compact-metric.danger strong { color:var(--sf-danger); }
+  .dashboard-compact-metric.warning strong { color:var(--sf-warning); }
+  .dashboard-mobile-details-heading { display:block; }
+  .dashboard-bento { gap:8px; }
+  .dashboard-bento > .bento-quick { display:none; }
+  .dashboard-widget { border:1px solid var(--sf-border); border-radius:14px; background:var(--sf-surface); overflow:hidden; }
+  .dashboard-page button.dashboard-widget-toggle { display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; text-align:left; min-height:50px; border:0; border-radius:0; background:var(--sf-surface); padding:12px 14px; font-size:.9rem; }
+  .dashboard-widget-chevron { font-size:1.4rem; line-height:1; color:var(--sf-muted); }
+  .dashboard-widget.is-expanded .dashboard-widget-chevron { transform:rotate(180deg); }
+  .dashboard-widget:not(.is-expanded) .dashboard-widget-content { display:none; }
+  .dashboard-widget-content .dashboard-section { height:auto; border:0; border-top:1px solid var(--sf-border); border-radius:0; box-shadow:none; padding:14px; }
+  .dashboard-widget-content .dashboard-section > h2 { font-size:1rem; margin-bottom:12px; }
+}
+
+.dashboard-mobile-title { display:none; }
+@media (max-width:760px) {
+  .dashboard-desktop-title,.dashboard-header .dashboard-eyebrow,.dashboard-header .dashboard-intro { display:none; }
+  .dashboard-mobile-title { display:inline; }
+  .dashboard-widget-content { height:auto; }
+}
