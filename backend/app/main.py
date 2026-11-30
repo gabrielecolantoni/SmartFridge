@@ -19,6 +19,7 @@ from .dashboard import router as dashboard_router
 from .alerts import router as alert_router
 from .recommendation import router as reccomandation_router
 from .barcode_lookup import router as barcode_router
+from .categories import router as categories_router
 
 # Open Food Facts
 OFF_API_URL = "https://world.openfoodfacts.org/api/v3/product"
@@ -55,6 +56,7 @@ app.include_router(dashboard_router)
 app.include_router(alert_router)
 app.include_router(reccomandation_router)
 app.include_router(barcode_router)
+app.include_router(categories_router)
 
 def safe_float(value):
     """Converte un valore nutrizionale in float, se disponibile."""
