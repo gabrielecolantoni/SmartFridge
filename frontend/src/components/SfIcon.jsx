@@ -1,5 +1,6 @@
 const paths = {
   fridge: <><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M5 10h14M9 6v2m0 5v4M8 21.5V23m8-1.5V23"/></>,
+  keyboard: <><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 9h1m4 0h1m4 0h1M6 13h1m4 0h1m4 0h1M8 16h8"/></>,
   home: <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></>,
   scan: <><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M7 8v8m3-8v8m4-8v8m3-8v8"/></>,
   box: <><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10m-4.5-16 9 4"/></>,
