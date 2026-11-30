@@ -47,7 +47,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
   padding: 16px;
   min-width: 0;
@@ -72,7 +72,7 @@
 }
 
 .dashboard-location-card {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px;
   min-width: 0;
@@ -127,7 +127,7 @@
 .dashboard-progress {
   height: 8px;
   border-radius: 10px;
-  background: #385341;
+  background: var(--sf-border);
   overflow: hidden;
   margin: 12px 0 6px;
 }
@@ -135,7 +135,7 @@
 .dashboard-progress-fill {
   height: 100%;
   border-radius: 10px;
-  background: #79b68b;
+  background: var(--sf-accent);
 }
 
 .dashboard-actions-grid {
@@ -152,14 +152,14 @@
   flex-direction: column;
   gap: 8px;
   padding: 16px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
   color: inherit;
   text-decoration: none;
 }
 
 .dashboard-action:hover {
-  background: rgba(121, 182, 139, 0.1);
+  background: var(--sf-elevated);
 }
 
 .dashboard-action-icon {
@@ -171,7 +171,7 @@
 }
 
 .dashboard-error {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 @media (max-width: 600px) {
@@ -232,7 +232,7 @@
   text-align: left;
   background: transparent;
   color: inherit;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
   padding: 14px;
   cursor: pointer;
@@ -252,16 +252,16 @@
 }
 
 .expiry-metric.expired strong {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 .expiry-metric.expiring_today strong,
 .expiry-metric.expiring_soon strong {
-  color: #f4d68a;
+  color: var(--sf-warning);
 }
 
 .expiry-metric.ok strong {
-  color: #a7dfb7;
+  color: var(--sf-accent);
 }
 
 .expiry-list-header {
@@ -282,24 +282,24 @@
 }
 
 .expiry-batch-card {
-  border: 1px solid #385341;
-  border-left: 4px solid #79b68b;
+  border: 1px solid var(--sf-border);
+  border-left: 4px solid var(--sf-accent);
   border-radius: 10px;
   padding: 16px;
   min-width: 0;
 }
 
 .expiry-batch-card.expired {
-  border-left-color: #d66b6b;
+  border-left-color: var(--sf-danger);
 }
 
 .expiry-batch-card.expiring_today,
 .expiry-batch-card.expiring_soon {
-  border-left-color: #d6a044;
+  border-left-color: var(--sf-warning);
 }
 
 .expiry-batch-card.no_expiry {
-  border-left-color: #999999;
+  border-left-color: var(--sf-muted);
 }
 
 .expiry-batch-header {
@@ -319,19 +319,19 @@
 }
 
 .expiry-batch-card .expiry-status.expired {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 .expiry-batch-card .expiry-status.expiring_today,
 .expiry-batch-card .expiry-status.expiring_soon {
-  color: #f4d68a;
+  color: var(--sf-warning);
 }
 
 .expiry-inventory-link {
   display: block;
   padding: 10px;
   margin-top: 12px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 8px;
   color: inherit;
   text-align: center;
@@ -340,7 +340,7 @@
 
 .expiry-empty {
   padding: 16px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 10px;
 }
 
@@ -393,7 +393,7 @@
 }
 
 .recommendation-card {
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
   padding: 16px;
   min-width: 0;
@@ -417,13 +417,13 @@
 
 .recommendation-priority.high,
 .recommendation-priority.medium {
-  color: #f4d68a;
+  color: var(--sf-warning);
 }
 
 .recommendation-priority.expired,
 .recommendation-priority.review,
 .recommendation-expired {
-  color: #ff9999;
+  color: var(--sf-danger);
 }
 
 .recommendation-quantities {
@@ -451,7 +451,7 @@
 
 .recommendation-progress-fill {
   height: 100%;
-  background: #d6a044;
+  background: var(--sf-warning);
   border-radius: 10px;
 }
 
@@ -464,7 +464,7 @@
 }
 
 .recommendation-alert {
-  color: #f4d68a;
+  color: var(--sf-warning);
   font-size: 0.85rem;
 }
 
@@ -481,7 +481,7 @@
 .recommendation-batches {
   margin: 12px 0;
   padding: 12px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 8px;
 }
 
@@ -492,7 +492,7 @@
 .recommendation-batch-detail {
   padding: 12px;
   margin-top: 12px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 8px;
 }
 
@@ -511,7 +511,7 @@
   gap: 8px;
   padding: 16px;
   margin: 16px 0;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-radius: 12px;
 }
 
@@ -532,7 +532,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  border: 1px solid #385341;
+  border: 1px solid var(--sf-border);
   border-top-width: 4px;
   border-radius: 10px;
   overflow-wrap: anywhere;
@@ -548,15 +548,15 @@
 }
 
 .daily-macro.protein {
-  border-top-color: #4389cc;
+  border-top-color: var(--sf-info);
 }
 
 .daily-macro.carbs {
-  border-top-color: #d6a044;
+  border-top-color: var(--sf-warning);
 }
 
 .daily-macro.fat {
-  border-top-color: #459970;
+  border-top-color: var(--sf-accent);
 }
 
 .daily-macro-distribution {
@@ -569,15 +569,15 @@
 }
 
 .macro-segment.protein {
-  background: #4389cc;
+  background: var(--sf-info);
 }
 
 .macro-segment.carbs {
-  background: #d6a044;
+  background: var(--sf-warning);
 }
 
 .macro-segment.fat {
-  background: #459970;
+  background: var(--sf-accent);
 }
 
 .daily-nutrition-chart {
@@ -606,7 +606,7 @@
 }
 
 .daily-chart-column.active {
-  border-color: #79b68b;
+  border-color: var(--sf-accent);
 }
 
 .daily-chart-track {
@@ -621,12 +621,12 @@
   display: block;
   width: 65%;
   max-width: 40px;
-  background: #52765d;
+  background: var(--sf-track);
   border-radius: 5px 5px 0 0;
 }
 
 .daily-chart-column.active .daily-chart-bar {
-  background: #79b68b;
+  background: var(--sf-accent);
 }
 
 .daily-chart-value {
@@ -669,3 +669,69 @@
   }
 }
 
+
+
+/* Bento dashboard: keep all existing data and actions in the DOM. */
+.dashboard-page { max-width:1280px; margin:0 auto; color:var(--sf-text); }
+.dashboard-header { align-items:flex-start; padding:24px clamp(18px,4vw,36px); border:1px solid var(--sf-border); border-radius:24px; background:linear-gradient(125deg,var(--sf-elevated),var(--sf-surface) 75%); box-shadow:var(--sf-shadow); margin:0 0 12px; }
+.dashboard-eyebrow { color:var(--sf-accent); font-size:.72rem; font-weight:750; letter-spacing:.12em; }
+.dashboard-header h2 { font-size:clamp(1.65rem,3.2vw,2.6rem); line-height:1.15; letter-spacing:-.045em; margin:8px 0; }
+.dashboard-header p,.dashboard-last-update { color:var(--sf-muted); }
+.dashboard-header button { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.dashboard-page button:not(.expiry-metric):not(.daily-chart-column) { background:var(--sf-elevated); color:var(--sf-text); border:1px solid var(--sf-border); min-height:44px; }
+.dashboard-page button:hover:not(:disabled) { border-color:var(--sf-accent); }
+.dashboard-page select { background:var(--sf-elevated); color:var(--sf-text); border:1px solid var(--sf-border); border-radius:10px; min-height:44px; }
+.dashboard-bento { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.dashboard-bento > div { min-width:0; }
+.dashboard-bento .dashboard-section { height:100%; min-width:0; margin:0; padding:clamp(16px,2.5vw,25px); background:var(--sf-surface); border:1px solid var(--sf-border); border-radius:var(--sf-radius); box-shadow:var(--sf-shadow); }
+.dashboard-bento .dashboard-section > h2 { margin:0 0 18px; font-size:1.22rem; letter-spacing:-.025em; }
+.dashboard-section h3 { font-size:1rem; }
+.dashboard-section h4 { font-size:.88rem; }
+.dashboard-section p,.dashboard-section small { overflow-wrap:anywhere; }
+.dashboard-metric,.dashboard-location-card,.expiry-batch-card,.recommendation-card,.expiry-empty,.daily-macro,.daily-energy,.expiry-metric { background:var(--sf-elevated); border-radius:14px; }
+.dashboard-metric span,.dashboard-location-counts span,.dashboard-action small,.daily-nutrition-note,.daily-macro small { color:var(--sf-muted); }
+.dashboard-metric strong,.daily-energy strong,.daily-macro strong { font-variant-numeric:tabular-nums; letter-spacing:-.035em; }
+.dashboard-metric strong { font-size:clamp(1.4rem,2.8vw,2rem); }
+.dashboard-progress { background:var(--sf-track); }
+.dashboard-action { background:var(--sf-elevated); border-radius:15px; }
+.dashboard-action:first-child { border-color:var(--sf-accent); }
+.dashboard-action-icon,.dashboard-location-header span { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:var(--sf-accent); background:var(--sf-surface); }
+.dashboard-action:first-child .dashboard-action-icon { background:var(--sf-accent); color:var(--sf-on-accent); }
+.expiry-metric.active,.recommendation-views button.active { outline-color:var(--sf-accent); }
+.expiry-metric span { color:var(--sf-muted); }
+.expiry-batch-header { flex-wrap:wrap; }
+.expiry-inventory-link { color:var(--sf-accent); font-weight:600; min-height:44px; }
+.expiry-inventory-link:hover { background:var(--sf-elevated); }
+.recommendation-views button { opacity:1; }
+.recommendation-views button.active { color:var(--sf-accent)!important; }
+.daily-energy { padding:20px; }
+.daily-energy strong { font-size:clamp(1.9rem,4vw,2.8rem); color:var(--sf-accent); }
+.daily-chart-column { color:var(--sf-text); }
+.daily-chart-column.active { background:var(--sf-elevated); }
+.daily-chart-track { background:var(--sf-surface); border-bottom:1px solid var(--sf-border); border-radius:6px; }
+.daily-chart-bar { background:var(--sf-track); }
+.daily-chart-column.active .daily-chart-bar { background:var(--sf-accent); }
+.daily-chart-value { overflow-wrap:anywhere; }
+.dashboard-last-update { margin:0 0 20px; }
+@media (min-width:1000px) {
+  .dashboard-bento { grid-template-columns:repeat(12,minmax(0,1fr)); gap:20px; align-items:stretch; }
+  .bento-quick,.bento-expiry,.bento-recommendations,.bento-nutrition { grid-column:1 / -1; }
+  .bento-inventory { grid-column:span 7; }
+  .bento-alerts { grid-column:span 5; }
+  .bento-locations { grid-column:1 / -1; }
+  .bento-alerts .dashboard-metric-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .bento-alerts .dashboard-metric { padding:12px; }
+  .bento-nutrition .daily-nutrition-chart { max-width:700px; }
+}
+@media (max-width:600px) {
+  .dashboard-header { flex-direction:column; gap:12px; }
+  .dashboard-bento { gap:12px; }
+  .dashboard-actions-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dashboard-action:first-child { grid-column:1/-1; }
+  .dashboard-action { padding:12px; overflow-wrap:anywhere; }
+  .dashboard-metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .daily-macro-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .daily-chart-column { padding:4px 0; min-height:44px; }
+  .daily-chart-column span { font-size:.7rem; }
+  .daily-chart-value { font-size:.62rem!important; }
+}
