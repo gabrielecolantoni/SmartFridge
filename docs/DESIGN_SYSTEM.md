@@ -43,3 +43,15 @@ Keep the weekly chart interactive and preserve N/D.
 
 ## Inventory refinement (7.8.3.1)
 Search and product/lot view controls stay visible; advanced filters collapse on mobile, with an active-filter count. Product cards retain expandable lots and all existing FEFO/manual consumption and edit actions. Use semantic success, warning and danger colors for expiry labels. Legacy pages share neutral colors; layout redesigns are separate milestones.
+
+
+## Scanner and shared lot form (7.8.3.2)
+The camera preview keeps its video element mounted and uses a visual, non-cropping
+reticle. After selection or lookup success/unknown, hide the inactive preview to
+prioritize product details and lot entry. Start/stop remains user-controlled.
+Camera settings and manual barcode entry are disclosures; barcode-free products
+remain a direct action. Manual entry remains open on lookup failure.
+Camera discovery is disabled during scanning; guard pending camera acquisition
+against overlapping starts. Torch support is deferred until device capability
+testing. The shared lot form uses neutral tokens, decimal quantity input,
+explicit optional expiry and disabled fields during saving. No API payload changes.
