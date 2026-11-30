@@ -28,7 +28,7 @@ def get_product_by_barcode(
     if not product:
         raise HTTPException(
             status_code=404,
-            detail="Prodotto non presente nel catalogo loacle"
+            detail="Prodotto non presente nel catalogo locale"
         )
 
     return product
@@ -72,13 +72,33 @@ def update_product(
                 detail=f"il campo {field} non può essere null"
             )
 
+    if "name" in update_data:
+        update_data["name"] = update_data["name"].strip()
+        if not update_data["name"]:
+            raise HTTPException(status_code=422, detail="Il nome non può essere vuoto")
+
+    if (
+        "nutrition_basis" in update_data
+        and update_data["nutrition_basis"] != product.nutrition_basis
+    ):
+        nutrients = {"kcal_100g", "protein_100g", "carbs_100g", "fat_100g"}
+        if not nutrients.issubset(update_data):
+            raise HTTPException(
+                status_code=422,
+                detail="Se cambi la base nutrizionale, specifica tutti i valori nutrizionali (anche null)"
+            )
+
     new_barcode = update_data.get("barcode")
 
     if new_barcode is not None:
-        if not new_barcode.isdigit():
+        if (
+            not new_barcode.isascii()
+            or not new_barcode.isdigit()
+            or len(new_barcode) not in (8, 12, 13, 14)
+        ):
             raise HTTPException(
                 status_code=422,
-                detail="Il barcode deve contenere solo cifre"
+                detail="Il barcode deve contenere 8, 12, 13 o 14 cifre"
             )
 
         duplicate = (
@@ -96,8 +116,6 @@ def update_product(
             )
 
     for field, value in update_data.items():
-        print(f"{field=}")
-        print(f"{value=}")
         setattr(product, field, value)
 
     try:

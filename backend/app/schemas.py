@@ -50,16 +50,17 @@ class ProductUpdate(BaseModel):
 
     name: str | None = Field(
         default=None,
-        max_length=100
+        min_length=1,
+        max_length=200
     )
 
     brand: str | None = None
     category: str | None = None
 
-    kcal_100g: float | None = Field(default=None, ge=0)
-    protein_100g: float | None = Field(default=None, ge=0)
-    carbs_100g: float | None = Field(default=None, ge=0)
-    fat_100g: float | None = Field(default=None, ge=0)
+    kcal_100g: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    protein_100g: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    carbs_100g: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    fat_100g: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
     nutrition_basis: Literal["100g", "100ml"] | None = None
 

@@ -12,6 +12,7 @@ import "../App.css";
 
 import InventoryAddForm from "../components/InventoryAddForm";
 import BarcodeFreeProducts from "../components/BarcodeFreeProducts";
+import ProductEditPanel from "../components/ProductEditPanel";
 const CAMERA_STORAGE_KEY = "smartfridge_camera_id";
 
 import {
@@ -30,6 +31,7 @@ export default function ScannerPage() {
   const creationRef = useRef(false);
   const [creationBusy, setCreationBusy] = useState(false);
   const [showBarcodeFree, setShowBarcodeFree] = useState(false);
+  const [editingProductId, setEditingProductId] = useState(null);
 
   function handleCreationBusy(busy) {
     creationRef.current = busy;
@@ -46,6 +48,7 @@ export default function ScannerPage() {
     setBarcode(selected.barcode ?? "");
     setUnknownBarcode(null);
     setShowBarcodeFree(false);
+    setEditingProductId(null);
     setMessage(feedback);
   }
 
@@ -54,7 +57,7 @@ export default function ScannerPage() {
   }
 
   function openBarcodeFree() {
-    if (lookupRef.current || creationRef.current) return;
+    if (lookupRef.current || creationRef.current || editingProductId !== null) return;
     stopScanner();
     setBarcode("");
     setProduct(null);
@@ -151,7 +154,7 @@ export default function ScannerPage() {
 
   async function lookupProduct(code) {
 
-    if (lookupRef.current || creationRef.current) {
+    if (lookupRef.current || creationRef.current || editingProductId !== null) {
       return;
     }
 
@@ -223,7 +226,7 @@ export default function ScannerPage() {
 
 
   async function startScanner() {
-    if (lookupRef.current || creationRef.current) {
+    if (lookupRef.current || creationRef.current || editingProductId !== null) {
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -465,7 +468,7 @@ async function loadCameras() {
 
         <button
           className="primary"
-          disabled={loading || creationBusy}
+          disabled={loading || creationBusy || editingProductId !== null}
           onClick={
             scanning ? stopScanner : startScanner
           }
@@ -494,19 +497,19 @@ async function loadCameras() {
               placeholder="Codice EAN / UPC"
               value={barcode}
               onChange={(e) => setBarcode(e.target.value)}
-              disabled={loading || creationBusy}
+              disabled={loading || creationBusy || editingProductId !== null}
             />
 
             <button
               type="submit"
-              disabled={loading || creationBusy}
+              disabled={loading || creationBusy || editingProductId !== null}
             >
               {loading ? "Ricerca in corso..." : "Cerca"}
             </button>
           </div>
         </form>
 
-        <button type="button" disabled={loading || creationBusy || showBarcodeFree}
+        <button type="button" disabled={loading || creationBusy || showBarcodeFree || editingProductId !== null}
           onClick={openBarcodeFree}>
           Prodotto senza barcode
         </button>
@@ -576,13 +579,30 @@ async function loadCameras() {
 
           </div>
 
+          <button type="button" disabled={creationBusy || editingProductId !== null}
+            onClick={() => {
+              if (!creationRef.current) setEditingProductId(product.id ?? product.product_id);
+            }}>
+            Modifica prodotto
+          </button>
         </section>
       )}
 
-      {product && (
+      {editingProductId !== null && (
+        <ProductEditPanel
+          key={editingProductId}
+          productId={editingProductId}
+          onSaved={updated => showCatalogProduct(updated, "Prodotto aggiornato correttamente.")}
+          onCancel={() => setEditingProductId(null)}
+          onBusyChange={handleCreationBusy}
+        />
+      )}
+
+      {product && editingProductId === null && (
         <InventoryAddForm
             key={product.id ?? product.product_id ?? product.barcode}
             product={product}
+            onBusyChange={handleCreationBusy}
         />
        )}
 
