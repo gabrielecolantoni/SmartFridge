@@ -15,7 +15,7 @@ const nutrients = [
 ];
 
 export default function ProductForm({
-  barcode, initial = {}, imported = false, onCreated, onCancel, onBusyChange
+  barcode = null, initial = {}, imported = false, onCreated, onCancel, onBusyChange
 }) {
   const [values, setValues] = useState(() => ({
     ...Object.fromEntries(fields.map(([key]) => [key, String(initial[key] ?? "")])),
@@ -40,7 +40,7 @@ export default function ProductForm({
       return;
     }
     const payload = {
-      barcode,
+      barcode: barcode ?? null,
       name,
       brand: values.brand.trim() || null,
       category: values.category.trim() || null,
@@ -66,13 +66,15 @@ export default function ProductForm({
     try {
       const created = await createProduct(payload);
       if (!created || !Number.isInteger(created.id)) {
-        throw new Error("Risposta di salvataggio non valida. Cerca nuovamente il barcode prima di riprovare.");
+        throw new Error("Risposta di salvataggio non valida. Verifica il catalogo prima di riprovare.");
       }
       onCreated(created);
     } catch (err) {
       setError(err.status === 409
-        ? "Barcode già registrato. Annulla e cerca nuovamente il prodotto nel catalogo."
-        : (err.message || "Salvataggio non confermato. Verifica il catalogo prima di riprovare."));
+        ? (barcode ? "Barcode già registrato. Annulla e cerca nuovamente il prodotto nel catalogo." : "Conflitto nel catalogo. Annulla e verifica i prodotti esistenti.")
+        : (!err.status || err.status >= 500
+            ? "Salvataggio non confermato. Annulla e verifica il catalogo prima di riprovare: " + (err.message || "")
+            : err.message || "Salvataggio non riuscito."));
     } finally {
       lock.current = false;
       setSaving(false);
@@ -83,7 +85,7 @@ export default function ProductForm({
   return (
     <form className="product-create-form" onSubmit={submit}>
       <h3>{imported ? "Verifica dati Open Food Facts" : "Nuovo prodotto manuale"}</h3>
-      <p>Barcode: <strong>{barcode}</strong></p>
+      <p>Barcode: <strong>{barcode ?? "Non presente"}</strong></p>
       {imported && (
         <p>Fonte: <a href={"https://world.openfoodfacts.org/product/" + encodeURIComponent(barcode)}
           target="_blank" rel="noreferrer">Open Food Facts</a>.
