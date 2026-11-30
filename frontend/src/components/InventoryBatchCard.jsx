@@ -16,9 +16,9 @@ export default function InventoryBatchCard({
   onConsume
 }) {
   const isEmpty = Number(batch.quantity_remaining) <= 0;
-  const canConsume =
-    !isEmpty &&
-    getExpiryStatus(batch.expiry_date) !== "expired";
+  const expiryStatus = getExpiryStatus(batch.expiry_date);
+  const canConsume = !isEmpty && expiryStatus !== "expired";
+  const expiryLabel = { expired: "Scaduto", expiring_today: "Scade oggi", expiring_soon: "In scadenza", ok: "Scadenza regolare", no_expiry: "Senza scadenza" }[expiryStatus];
 
   return (
     <article className="inventory-batch-card">
@@ -59,6 +59,7 @@ export default function InventoryBatchCard({
         <p>
           <strong>Scadenza:</strong>{" "}
           {formatDate(batch.expiry_date)}
+          {!isEmpty && expiryLabel && <span className={"inventory-expiry-label expiry-status " + expiryStatus}> · {expiryLabel}</span>}
         </p>
       </div>
 
