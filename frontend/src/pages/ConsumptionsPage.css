@@ -473,3 +473,94 @@
     padding: 8px;
   }
 }
+
+
+/* Neutral Dark: prioritize nutrition and compact history. */
+.consumptions-page { min-width:0; max-width:1280px; margin:auto; }
+.consumptions-header { flex-wrap:wrap; }
+.consumptions-header h2 { font-size:clamp(1.6rem,3vw,2.2rem); margin:0; letter-spacing:-.04em; }
+.consumptions-header p { color:var(--sf-muted); margin:4px 0 0; font-size:.9rem; }
+.consumptions-header button { display:flex; align-items:center; gap:8px; }
+.consumptions-page button,.consumptions-page input,.consumptions-page select { min-height:44px; }
+.consumptions-page input[type=checkbox] { min-height:0; flex:0 0 auto; width:19px; height:19px; }
+.nutrition-summary,.consumption-filters,.history-overview-panel,.consumption-history-card,.consumption-operation-card { background:var(--sf-surface); border:1px solid var(--sf-border); border-radius:var(--sf-radius); min-width:0; }
+.nutrition-summary { padding:clamp(14px,3vw,24px); box-shadow:var(--sf-shadow); }
+.nutrition-summary h2 { margin:0 0 16px; font-size:1.25rem; }
+.nutrition-summary h3 { font-size:1rem; margin:16px 0 10px; }
+.nutrition-energy-hero { display:flex; justify-content:space-between; align-items:center; gap:16px; border:1px solid var(--sf-border); background:var(--sf-elevated); border-radius:16px; padding:18px; margin-bottom:12px; }
+.nutrition-energy-copy { display:grid; gap:6px; min-width:0; }
+.nutrition-energy-copy strong { font-size:clamp(1.6rem,4vw,2.7rem); letter-spacing:-.04em; overflow-wrap:anywhere; }
+.nutrition-energy-copy span,.nutrition-energy-copy small,.nutrition-metric span,.nutrition-metric small,.nutrition-note,.history-results,.history-card-meta,.history-type,.history-overview span { color:var(--sf-muted); }
+.nutrition-macro-donut { width:clamp(76px,22vw,140px); aspect-ratio:1; flex-shrink:0; display:grid; place-items:center; border-radius:50%; background:conic-gradient(var(--sf-info) 0 var(--protein-end),var(--sf-warning) var(--protein-end) var(--carbs-end),var(--sf-success) var(--carbs-end) 100%); }
+.nutrition-macro-donut span { display:grid; place-items:center; width:72%; aspect-ratio:1; border-radius:50%; background:var(--sf-elevated); color:var(--sf-text); font-size:.75rem; }
+.nutrition-total-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.nutrition-metric { background:var(--sf-elevated); border-radius:12px; min-width:0; padding:12px; border-top:3px solid var(--sf-info); }
+.nutrition-metric.carbs { border-top-color:var(--sf-warning); }
+.nutrition-metric.fat { border-top-color:var(--sf-success); }
+.nutrition-metric strong { font-variant-numeric:tabular-nums; }
+.nutrition-trend { margin:18px 0; }
+.nutrition-chart-selected { color:var(--sf-text); font-size:.9rem; }
+.nutrition-chart-scroll { overflow-x:auto; }
+.nutrition-chart { display:grid; grid-template-columns:repeat(var(--chart-days),minmax(44px,1fr)); gap:4px; min-width:calc(var(--chart-days) * 48px); }
+.sf-app .nutrition-chart-day { display:grid; grid-template-rows:110px 18px 18px; align-items:end; gap:4px; background:transparent; color:var(--sf-muted); padding:4px 1px; min-width:0; font-size:.75rem; border:1px solid transparent; }
+.sf-app .nutrition-chart-day.active { border-color:var(--sf-accent); background:var(--sf-elevated); color:var(--sf-text); }
+.nutrition-chart-track { height:110px; display:flex; align-items:end; justify-content:center; border-bottom:1px solid var(--sf-border); }
+.nutrition-chart-bar { width:60%; background:var(--sf-chart-bar); border-radius:5px 5px 0 0; }
+.nutrition-chart-day.active .nutrition-chart-bar { background:var(--sf-accent); }
+.nutrition-chart-day small { font-size:.68rem; }
+.nutrition-statistics,.nutrition-daily-detail,.history-overview-panel { padding:12px; margin:12px 0; border:1px solid var(--sf-border); border-radius:12px; }
+.consumptions-page summary { cursor:pointer; padding:8px 0; font-weight:600; }
+.nutrition-statistics .nutrition-overview,.nutrition-daily-detail .nutrition-table-wrapper { margin-top:12px; }
+.history-section-title { font-size:1.3rem; margin:24px 0 12px; }
+.history-overview-panel .history-overview { margin:12px 0 0; }
+.history-overview > div { background:var(--sf-elevated); }
+.history-advanced-filters { display:grid; gap:12px; }
+.sf-app .history-filter-toggle { display:none; }
+.consumption-filters label,.nutrition-date-range label { margin:0; color:var(--sf-muted); font-size:.85rem; }
+.consumption-filters select { border:1px solid var(--sf-border); border-radius:10px; }
+.consumptions-page .history-view-selector button,.consumptions-page .nutrition-period-buttons button,.consumptions-page .history-period-buttons button { opacity:1; color:var(--sf-muted); font-size:.85rem; }
+.consumptions-page .history-view-selector button.active,.consumptions-page .nutrition-period-buttons button.active,.consumptions-page .history-period-buttons button.active { outline:none; background:var(--sf-accent); color:var(--sf-on-accent); }
+.history-day { margin:20px 0; }
+.history-day > h3 { color:var(--sf-muted); font-size:.9rem; margin:0 0 10px; }
+.history-grid,.history-operation-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:12px; align-items:start; }
+.history-card-header h3,.operation-header h3 { font-size:1rem; }
+.history-type,.operation-status { background:var(--sf-elevated); border-radius:8px; padding:5px 8px; flex-shrink:0; max-width:50%; overflow-wrap:anywhere; }
+.history-card-primary { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:12px 0 4px; }
+.history-card-primary strong { font-size:1.35rem; }
+.history-card-meta { font-size:.82rem; margin:0 0 8px; }
+.history-event-detail { border-top:1px solid var(--sf-border); margin-top:10px; }
+.history-event-detail summary { color:var(--sf-accent); font-size:.85rem; }
+.history-nutrition > div { background:var(--sf-elevated); border-radius:10px; padding:10px; min-width:0; }
+.history-nutrition span { color:var(--sf-muted); }
+.consumptions-page .operation-summary { padding:16px; list-style:none; }
+.operation-summary::-webkit-details-marker { display:none; }
+.operation-summary p { margin:5px 0; font-size:.85rem; color:var(--sf-muted); }
+.operation-summary p:last-child { color:var(--sf-accent); margin-top:10px; }
+.operation-summary p:last-child::after { content:"  ⌄"; }
+.consumption-operation-card[open] .operation-summary p:last-child::after { content:"  ⌃"; }
+.operation-quantity { margin:10px 0; }
+.operation-quantity span { color:var(--sf-muted); }
+.sf-app .consumptions-page .history-cancel-button { color:var(--sf-danger); background:transparent; border:1px solid var(--sf-danger); }
+.sf-app .consumptions-page .history-cancel-button:hover:not(:disabled) { background:rgba(214,107,107,.15); }
+.history-empty { padding:20px; text-align:center; color:var(--sf-muted); border:1px dashed var(--sf-border); border-radius:14px; }
+@media (max-width:760px) {
+  .consumptions-header { margin-bottom:12px; }
+  .consumptions-header p { font-size:.82rem; }
+  .nutrition-summary { margin-bottom:16px; }
+  .nutrition-total-grid { gap:6px; }
+  .nutrition-metric { padding:9px 6px; gap:4px; }
+  .nutrition-metric span { font-size:.72rem; overflow-wrap:anywhere; }
+  .nutrition-metric strong { font-size:1rem; }
+  .nutrition-metric small { font-size:.68rem; }
+  .nutrition-energy-hero { padding:12px; gap:10px; }
+  .sf-app .history-filter-toggle { display:block; }
+  .history-advanced-filters:not(.is-expanded) { display:none; }
+  .consumption-filters { padding:12px; gap:10px; }
+  .history-grid,.history-operation-grid { grid-template-columns:1fr; gap:10px; }
+  .history-card-header,.operation-header { flex-direction:row; }
+  .history-overview-panel .history-overview { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:350px) {
+  .nutrition-total-grid { grid-template-columns:1fr; }
+  .nutrition-energy-hero { flex-wrap:wrap; }
+}
