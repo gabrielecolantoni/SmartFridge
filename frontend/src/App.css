@@ -263,3 +263,26 @@ input {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+
+.barcode-free-products {
+  min-width: 0;
+}
+.barcode-free-products input[type="search"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+.barcode-free-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.barcode-free-item {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.barcode-free-item span {
+  font-size: 0.85rem;
+}
