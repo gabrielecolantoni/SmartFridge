@@ -76,7 +76,7 @@ function AppShell() {
 
               <Route
                 path="/settings"
-                element={<SettingsPage />}
+                element={<SettingsPage theme={theme} onThemeChange={changeTheme} />}
               />
 
               <Route
