@@ -16,8 +16,9 @@ const nutrients = [
 
 export default function ProductForm({
   barcode = null, initial = {}, imported = false, editing = false,
-  onCreated, onCancel, onBusyChange
+  allowBarcodeEntry = false, onCreated, onCancel, onBusyChange
 }) {
+  const editableBarcode = editing || (allowBarcodeEntry && !imported);
   const [values, setValues] = useState(() => ({
     ...Object.fromEntries(fields.map(([key]) => [key, String(initial[key] ?? "")])),
     ...Object.fromEntries(nutrients.map(([key]) => [key, String(initial[key] ?? "")])),
@@ -50,7 +51,7 @@ export default function ProductForm({
       setError("Inserisci il nome e conferma la base nutrizionale.");
       return;
     }
-    const selectedBarcode = editing ? values.barcode.trim() || null : barcode ?? null;
+    const selectedBarcode = editableBarcode ? values.barcode.trim() || null : barcode ?? null;
     if (selectedBarcode !== null && !/^(?:[0-9]{8}|[0-9]{12,14})$/.test(selectedBarcode)) {
       setError("Il barcode deve contenere 8, 12, 13 o 14 cifre.");
       return;
@@ -103,7 +104,7 @@ export default function ProductForm({
       onCreated(created);
     } catch (err) {
       setError(err.status === 409
-        ? (editing ? "Conflitto: il barcode potrebbe essere già assegnato a un altro prodotto. " + err.message : barcode ? "Barcode già registrato. Annulla e cerca nuovamente il prodotto nel catalogo." : "Conflitto nel catalogo. Annulla e verifica i prodotti esistenti.")
+        ? (editing ? "Conflitto: il barcode potrebbe essere già assegnato a un altro prodotto. " + err.message : selectedBarcode ? "Barcode già registrato. Annulla e cerca nuovamente il prodotto nel catalogo." : "Conflitto nel catalogo. Annulla e verifica i prodotti esistenti.")
         : (!err.status || err.status >= 500
             ? "Salvataggio non confermato. Annulla e verifica il catalogo prima di riprovare: " + (err.message || "")
             : err.message || "Salvataggio non riuscito."));
@@ -120,7 +121,7 @@ export default function ProductForm({
       {editing ? (
         <p>Prodotto #{initial.id}. I valori nutrizionali aggiornati valgono per i consumi futuri.
           Le quantità e le unità dei lotti esistenti non vengono convertite.</p>
-      ) : <p>Barcode: <strong>{barcode ?? "Non presente"}</strong></p>}
+      ) : !editableBarcode ? <p>Barcode: <strong>{barcode ?? "Non presente"}</strong></p> : null}
       {imported && (
         <p>Fonte: <a href={"https://world.openfoodfacts.org/product/" + encodeURIComponent(barcode)}
           target="_blank" rel="noreferrer">Open Food Facts</a>.
@@ -129,11 +130,11 @@ export default function ProductForm({
         </p>
       )}
       <fieldset disabled={saving}>
-        {editing && (
+        {editableBarcode && (
           <label>Barcode (facoltativo)
             <input type="text" inputMode="numeric" maxLength={14} value={values.barcode}
               onChange={event => change("barcode", event.target.value)} />
-            <small>Lascia vuoto per rimuovere il barcode.</small>
+            <small>{editing ? "Lascia vuoto per rimuovere il barcode." : "Lascia vuoto se il prodotto non ha un barcode."}</small>
           </label>
         )}
         {fields.map(([key, label, max]) => (
