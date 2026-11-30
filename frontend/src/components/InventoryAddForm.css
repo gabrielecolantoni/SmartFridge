@@ -39,7 +39,7 @@
   min-width: 0;
   padding: 12px;
   background: var(--sf-bg);
-  color: white;
+  color: var(--sf-text);
   border: 1px solid var(--sf-border);
   border-radius: 8px;
   font: inherit;
