@@ -6,7 +6,7 @@ self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     try {
-      await cache.addAll(ASSETS.map(path => new Request(path, {cache:"reload"})));
+      await cache.addAll(ASSETS.map(path => new Request(new URL(path, self.location.origin), {cache:"reload"})));
     } catch (error) {
       await caches.delete(CACHE);
       throw error;
