@@ -798,3 +798,10 @@
   .dashboard-widget-content .dashboard-section { height:auto; border:0; border-top:1px solid var(--sf-border); border-radius:0; box-shadow:none; padding:14px; }
   .dashboard-widget-content .dashboard-section > h2 { font-size:1rem; margin-bottom:12px; }
 }
+
+.dashboard-mobile-title { display:none; }
+@media (max-width:760px) {
+  .dashboard-desktop-title,.dashboard-header .dashboard-eyebrow,.dashboard-header .dashboard-intro { display:none; }
+  .dashboard-mobile-title { display:inline; }
+  .dashboard-widget-content { height:auto; }
+}
