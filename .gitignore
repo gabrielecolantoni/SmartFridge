@@ -223,7 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 .git
-.gitignore
+
 __pyache__
 *.pyc
 *.pyo
@@ -235,3 +235,6 @@ venv
 .vscode
 dist
 node_modules
+
+# Local frontend snapshots (Git is the source of truth)
+/frontend_backup_*/
