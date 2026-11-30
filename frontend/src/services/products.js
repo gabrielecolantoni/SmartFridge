@@ -22,3 +22,16 @@ export function isOffNotFound(error) {
 export function getProducts(options = {}) {
   return apiRequest("/products", { signal: options.signal });
 }
+
+export function getProduct(productId, options = {}) {
+  return apiRequest("/products/" + encodeURIComponent(productId), {
+    signal: options.signal
+  });
+}
+
+export function updateProduct(productId, changes) {
+  return apiRequest("/products/" + encodeURIComponent(productId), {
+    method: "PATCH",
+    body: changes
+  });
+}
