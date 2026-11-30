@@ -1,7 +1,9 @@
 from contextlib import asynccontextmanager
 
 import httpx
+import math
 import re
+from sqlalchemy.exc import IntegrityError
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session, joinedload
 
@@ -26,7 +28,7 @@ OFF_HEADERS = {
 
 OFF_FIELDS = (
     "code,product_name,product_name_it,brands,categories,"
-    "quantity,nutriments,image_front_url"
+    "quantity,nutriments,image_front_url,lang"
 )
 
 @asynccontextmanager
@@ -57,7 +59,8 @@ app.include_router(barcode_router)
 def safe_float(value):
     """Converte un valore nutrizionale in float, se disponibile."""
     try:
-        return float(value) if value is not None else None
+        number = float(value) if value is not None else None
+        return number if number is not None and math.isfinite(number) and number >= 0 else None
     except (TypeError, ValueError):
         return None
 
@@ -117,10 +120,10 @@ def health():
 def lookup_barcode(barcode: str):
 
     # Controllo formato barcode
-    if not barcode.isdigit() or not 8<= len(barcode) <= 14:
+    if not barcode.isascii() or not barcode.isdigit() or len(barcode) not in (8, 12, 13, 14):
         raise HTTPException(
             status_code=400,
-            detail="Barcode non valido. Inserire da 8 a 14 cifre."
+            detail="Barcode non valido. Inserire 8, 12, 13 o 14 cifre."
         )
 
     url = f"{OFF_API_URL}/{barcode}"
@@ -134,7 +137,7 @@ def lookup_barcode(barcode: str):
             follow_redirects=True
         )
 
-        if response.status_code == 400:
+        if response.status_code == 404:
             raise HTTPException(
                 status_code = 404,
                 detail="Prodotto non trovato su Open Food Facts."
@@ -148,7 +151,7 @@ def lookup_barcode(barcode: str):
 
     except httpx.TimeoutException:
         raise HTTPException(
-            statu_code=504,
+            status_code=504,
             detail="Timeout durante la ricerca su Open Food Facts"
         )
 
@@ -164,12 +167,12 @@ def lookup_barcode(barcode: str):
             detail="Risposta non valida da Open Food Facts"
         )
 
-    product = data.get("product")
+    product = data.get("product") if isinstance(data, dict) else None
 
-    if not product:
+    if not isinstance(product, dict) or not product:
         raise HTTPException(
-            status_code=404,
-            detail="Prodotto non trovato su Open Food Facts"
+            status_code=502,
+            detail="Risposta incompleta da Open Food Facts"
         )
 
     nutriments = product.get("nutriments") or {}
@@ -246,7 +249,13 @@ def create_product(
     db: Session = Depends(get_db) 
 ):
 
-    if product.barcode:
+    if product.barcode is not None:
+        if (
+            not product.barcode.isascii()
+            or not product.barcode.isdigit()
+            or len(product.barcode) not in (8, 12, 13, 14)
+        ):
+            raise HTTPException(status_code=422, detail="Barcode non valido")
 
         existing = db.query(models.Product).filter(
             models.Product.barcode == product.barcode
@@ -261,7 +270,14 @@ def create_product(
     new_product = models.Product(**product.model_dump())
 
     db.add(new_product)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Conflitto con un prodotto già registrato"
+        )
     db.refresh(new_product)
 
     return new_product
