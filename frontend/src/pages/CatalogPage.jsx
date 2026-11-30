@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { getProducts } from "../services/products";
 import ProductForm from "../components/ProductForm";
 import ProductEditPanel from "../components/ProductEditPanel";
@@ -10,6 +10,8 @@ import {
   DEFAULT_CATALOG_FILTERS, NUTRIENTS, filterCatalog,
   getCatalogStats, getCatalogCategories, hasCompleteNutrition, hasBarcode
 } from "../utils/catalogFilters";
+import ProductThumbnail from "../components/ProductThumbnail";
+import SfIcon from "../components/SfIcon";
 import "./CatalogPage.css";
 
 function NutritionDetails({ product }) {
@@ -40,6 +42,8 @@ export default function CatalogPage() {
   const [mode, setMode] = useState("list");
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+  const [filtersExpanded, setFiltersExpanded] = useState(false);
+  const filtersId = useId();
 
   function handleBusyChange(value) {
     busyRef.current = value;
@@ -117,24 +121,26 @@ export default function CatalogPage() {
   const categories = getCatalogCategories(products);
   const categoryFilter = categories.includes(filters.category) ? filters.category : "";
   const visible = filterCatalog(products, { ...filters, category: categoryFilter });
+  const filterCount = Number(filters.barcode !== "all") + Number(Boolean(categoryFilter)) + Number(filters.nutrition !== "all") + Number(filters.sort !== "name_asc");
 
   return (
     <section className="catalog-page">
-      <div className="panel">
-        <h2>Catalogo prodotti</h2>
-        <p>Consulta tutti i prodotti registrati, anche quelli non presenti nell'inventario.</p>
+      <div className="catalog-heading">
+        <div><h2>Catalogo prodotti</h2>
+        <p>La tua libreria alimentare, anche quando le scorte sono esaurite.</p></div>
         {mode !== "list" && (
           <button type="button" disabled={busy} onClick={goToList}>Torna al catalogo</button>
         )}
-        {message && <p role="status">{message}</p>}
+      </div>
+      {message && <p className="catalog-feedback" role="status">{message}</p>}
         {mode === "list" && (
           <>
             <div className="catalog-actions">
-              <button type="button" disabled={loading} onClick={reload}>Aggiorna catalogo</button>
-              <button type="button" disabled={loading || Boolean(error)} onClick={() => {
+              <button type="button" disabled={loading} onClick={reload}><SfIcon name="refresh" size={18}/> Aggiorna</button>
+              <button className="catalog-primary" type="button" disabled={loading || Boolean(error)} onClick={() => {
                 setMode("create");
                 setMessage("");
-              }}>Nuovo prodotto</button>
+              }}>+ Nuovo prodotto</button>
             </div>
             {loading ? <p role="status">Caricamento catalogo...</p> : error ? (
               <p role="alert">Impossibile recuperare il catalogo: {error}</p>
@@ -147,7 +153,7 @@ export default function CatalogPage() {
                     ["Senza barcode", stats.withoutBarcode],
                     ["Nutrizione incompleta", stats.incomplete]
                   ].map(([label, value]) => (
-                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                    <div key={label} className={label === "Nutrizione incompleta" && value > 0 ? "catalog-stat-warning" : ""}><dt>{label}</dt><dd>{value}</dd></div>
                   ))}
                 </dl>
                 <div className="catalog-filters">
@@ -155,6 +161,9 @@ export default function CatalogPage() {
                     <input type="search" value={filters.search} placeholder="Nome, marca, categoria, barcode"
                       onChange={event => changeFilter("search", event.target.value)} />
                   </label>
+                  <button type="button" className="catalog-filter-toggle" aria-expanded={filtersExpanded} aria-controls={filtersId}
+                    onClick={() => setFiltersExpanded(previous => !previous)}>{filtersExpanded ? "Nascondi filtri" : "Mostra filtri"}{filterCount ? ` (${filterCount} attivi)` : ""}</button>
+                  <div id={filtersId} className={"catalog-advanced-filters" + (filtersExpanded ? " is-expanded" : "")}>
                   <label>Barcode
                     <select value={filters.barcode} onChange={event => changeFilter("barcode", event.target.value)}>
                       <option value="all">Tutti</option>
@@ -183,27 +192,30 @@ export default function CatalogPage() {
                       <option value="id_asc">ID crescente</option>
                     </select>
                   </label>
+                  </div>
                   <button type="button" onClick={() => setFilters(DEFAULT_CATALOG_FILTERS)}>Azzera filtri</button>
                 </div>
-                <p role="status">{visible.length} di {stats.total} prodotti</p>
-                {visible.length === 0 && <p>{stats.total === 0 ? "Il catalogo è vuoto." : "Nessun prodotto corrisponde ai filtri."}</p>}
+                <p className="catalog-results" role="status">{visible.length} di {stats.total} prodotti</p>
+                {visible.length === 0 && <div className="catalog-empty"><SfIcon name="box" size={32}/><p>{stats.total === 0 ? "Il catalogo è vuoto. Registra il tuo primo prodotto." : "Nessun prodotto corrisponde ai filtri."}</p>{stats.total > 0 && <button type="button" onClick={() => setFilters(DEFAULT_CATALOG_FILTERS)}>Ripristina filtri</button>}</div>}
                 <div className="catalog-list">
                   {visible.map(product => (
-                    <article key={product.id} className="catalog-item">
-                      <h3>{product.name}</h3>
-                      <p>{product.brand || "Senza marca"} · {product.category || "Senza categoria"}</p>
-                      <p>#{product.id} · {hasBarcode(product) ? product.barcode : "Senza barcode"}</p>
-                      <p>{formatNutritionNumber(product.kcal_100g)} kcal / {product.nutrition_basis === "100ml" ? "100 ml" : "100 g"}</p>
-                      {!hasCompleteNutrition(product) && <p className="catalog-incomplete">Nutrizione incompleta</p>}
-                      <button type="button" onClick={() => openProduct(product)}>Apri prodotto</button>
-                    </article>
+                    <button key={product.id} type="button" className="catalog-item" onClick={() => openProduct(product)}>
+                      <ProductThumbnail src={product.image_url}/>
+                      <span className="catalog-item-copy">
+                        <strong>{product.name}</strong>
+                        <small>{product.brand || "Senza marca"} · {product.category || "Senza categoria"}</small>
+                        <small>{hasBarcode(product) ? product.barcode : "Senza barcode"}</small>
+                        <span>{formatNutritionNumber(product.kcal_100g)} kcal / {product.nutrition_basis === "100ml" ? "100 ml" : "100 g"}</span>
+                        {!hasCompleteNutrition(product) && <small className="catalog-incomplete">Nutrizione incompleta</small>}
+                      </span>
+                      <SfIcon name="arrow" size={18}/>
+                    </button>
                   ))}
                 </div>
               </>
             )}
           </>
         )}
-      </div>
       {mode === "create" && (
         <section className="panel">
           <ProductForm allowBarcodeEntry onCreated={product => handleSaved(product, true)}
@@ -212,8 +224,7 @@ export default function CatalogPage() {
       )}
       {selected && mode === "detail" && (
         <section className="panel product catalog-detail">
-          {selected.image_url && <img src={selected.image_url} alt={selected.name} loading="lazy" />}
-          <h2>{selected.name}</h2>
+          <div className="catalog-detail-header"><ProductThumbnail key={selected.id} src={selected.image_url} large/><div><h2>{selected.name}</h2><p>{selected.brand || "Senza marca"} · {selected.category || "Senza categoria"}</p></div></div>
           <dl className="catalog-metadata">
             {[
               ["ID", selected.id], ["Barcode", selected.barcode || "Non presente"],
@@ -224,7 +235,7 @@ export default function CatalogPage() {
           <NutritionDetails product={selected} />
           <div className="catalog-actions">
             <button type="button" onClick={() => { setMessage(""); setMode("edit"); }}>Modifica prodotto</button>
-            <button type="button" onClick={() => { setMessage(""); setMode("lot"); }}>Aggiungi lotto</button>
+            <button className="catalog-primary" type="button" onClick={() => { setMessage(""); setMode("lot"); }}>Aggiungi lotto</button>
             <button type="button" disabled={!isLookupBarcode(selected.barcode)}
               onClick={() => { setMessage(""); setMode("off"); }}>Confronta con Open Food Facts</button>
           </div>
