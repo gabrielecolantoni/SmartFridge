@@ -715,10 +715,11 @@
 .dashboard-last-update { margin:0 0 20px; }
 @media (min-width:1000px) {
   .dashboard-bento { grid-template-columns:repeat(12,minmax(0,1fr)); gap:20px; align-items:stretch; }
-  .bento-quick,.bento-expiry,.bento-recommendations,.bento-nutrition { grid-column:1 / -1; }
+  .bento-quick,.bento-expiry,.bento-recommendations { grid-column:1 / -1; }
   .bento-inventory { grid-column:span 7; }
   .bento-alerts { grid-column:span 5; }
-  .bento-locations { grid-column:1 / -1; }
+  .bento-locations { grid-column:span 5; }
+  .bento-nutrition { grid-column:span 7; }
   .bento-alerts .dashboard-metric-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .bento-alerts .dashboard-metric { padding:12px; }
   .bento-nutrition .daily-nutrition-chart { max-width:700px; }
@@ -734,4 +735,25 @@
   .daily-chart-column { padding:4px 0; min-height:44px; }
   .daily-chart-column span { font-size:.7rem; }
   .daily-chart-value { font-size:.62rem!important; }
+}
+
+.daily-energy { flex-direction:row; align-items:center; justify-content:space-between; gap:16px; }
+.daily-energy-value { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.daily-energy-value strong { overflow-wrap:anywhere; }
+.daily-energy-value small,.daily-distribution-note { color:var(--sf-muted); font-size:.8rem; }
+.daily-donut { width:104px; aspect-ratio:1; flex-shrink:0; display:grid; place-items:center; border-radius:50%;
+  background:conic-gradient(var(--sf-info) 0 var(--protein-end), var(--sf-warning) var(--protein-end) var(--carbs-end), var(--sf-accent) var(--carbs-end) 100%); }
+.daily-donut span { display:grid; place-items:center; width:72%; aspect-ratio:1; border-radius:50%; background:var(--sf-elevated); font-size:.7rem; font-weight:650; color:var(--sf-text); }
+.daily-chart-bar { background:var(--sf-chart-bar); }
+.daily-chart-column.active .daily-chart-bar { background:var(--sf-accent); }
+@media (min-width:1000px) {
+  .bento-locations .dashboard-location-grid { grid-template-columns:1fr; }
+  .bento-nutrition .dashboard-metric-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .bento-nutrition .dashboard-metric strong { font-size:clamp(1.05rem,2vw,1.55rem); }
+}
+@media (max-width:380px) {
+  .daily-energy { flex-wrap:wrap; }
+  .daily-donut { width:84px; }
+  .daily-macro-grid { grid-template-columns:1fr; }
+  .dashboard-header h2 { font-size:1.55rem; }
 }
