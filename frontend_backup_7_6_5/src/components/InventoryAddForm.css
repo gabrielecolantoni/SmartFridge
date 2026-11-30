@@ -1,0 +1,94 @@
+
+.inventory-form {
+  margin-top: 24px;
+  padding: 20px;
+  background: #20372b;
+  border: 1px solid #385341;
+  border-radius: 16px;
+  color: #f5f8f5;
+}
+
+.inventory-form h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.inventory-product-name {
+  color: #b9d5bf;
+  margin-bottom: 20px;
+}
+
+.inventory-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inventory-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.inventory-form input,
+.inventory-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: #14281c;
+  color: white;
+  border: 1px solid #52705a;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.inventory-full-width {
+  grid-column: 1 / -1;
+}
+
+.inventory-submit {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: #68ba80;
+  color: #102016;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inventory-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.inventory-feedback {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.inventory-feedback.success {
+  background: #264e32;
+  color: #c8f5d0;
+}
+
+.inventory-feedback.error {
+  background: #542b2b;
+  color: #ffd5d5;
+}
+
+@media (max-width: 480px) {
+  .inventory-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-full-width {
+    grid-column: auto;
+  }
+}

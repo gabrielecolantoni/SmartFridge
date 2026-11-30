@@ -1,0 +1,114 @@
+
+.consumptions-page {
+  width: 100%;
+}
+
+.consumptions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.history-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.history-overview > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  border: 1px solid #385341;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.history-overview span {
+  font-size: 0.8rem;
+}
+
+.history-overview strong {
+  font-size: 1.6rem;
+}
+
+.history-show-cancelled {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.history-show-cancelled input {
+  width: auto;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 320px), 1fr)
+  );
+  gap: 16px;
+}
+
+.consumption-history-card {
+  border: 1px solid #385341;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.history-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.history-card-header h3 {
+  margin: 0;
+}
+
+.history-type {
+  font-size: 0.8rem;
+}
+
+.history-quantity {
+  font-size: 1.5rem;
+}
+
+.history-nutrition {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.history-nutrition > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-nutrition span {
+  font-size: 0.8rem;
+}
+
+.history-operation-id {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.consumption-history-card.cancelled {
+  opacity: 0.75;
+  border-style: dashed;
+}
+
+.history-cancelled,
+.history-error {
+  color: #ff9999;
+}
