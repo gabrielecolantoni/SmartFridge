@@ -1,14 +1,14 @@
 # SmartFridge — Design system (7.8.1–7.8.2)
 
 ## Visual direction
-Dark & Modern with a bento dashboard and native-inspired mobile navigation.
+Neutral Dark (graphite and muted blue) with a bento dashboard and native-inspired mobile navigation. Green is reserved for positive states and macro differentiation.
 Default dark; dashboard also offers light and system preferences, stored locally.
 Other operational pages retain dark styling until their own redesign. Do not enable
 the light theme globally before migrating their hard-coded colors.
 
 ## Tokens
 Defined in `frontend/src/styles/design-system.css`:
-- `--sf-bg`: app background (#101713 in dark).
+- `--sf-bg`: app background (#111318 in dark).
 - `--sf-surface`, `--sf-elevated`, `--sf-border`: surface hierarchy.
 - `--sf-text`, `--sf-muted`: typography hierarchy.
 - `--sf-accent`, `--sf-on-accent`: primary actions.
@@ -26,7 +26,7 @@ Desktop: five primary destinations in top navigation.
 Mobile (<=760px): fixed bottom navigation with central scan action and safe area.
 Dashboard: quick actions, inventory, alerts, expiry, recommendations, locations,
 nutrition. Desktop (>=1000px): 12-column grid. All widgets retain independent
-requests, error states, refresh and links. On narrow screens use a single column.
+requests, error states, refresh and links. On screens up to 760px, show only a compact inventory/expiry summary and collapsed disclosures for detailed widgets. Desktop retains the full grid. The mobile bar replaces redundant quick actions. Widgets stay mounted so refresh and state continue to work.
 
 The nutrition donut represents estimated energy share from the three macros,
 not progress toward a calorie goal. Hide it when distribution cannot be computed.
@@ -40,3 +40,6 @@ Keep the weekly chart interactive and preserve N/D.
   weekly nutrition selection, scanner and lot/consumption flows.
 - Check fixed bottom bar and safe areas on real mobile browsers.
 - No changes to backend, storage schema or API contracts.
+
+## Inventory refinement (7.8.3.1)
+Search and product/lot view controls stay visible; advanced filters collapse on mobile, with an active-filter count. Product cards retain expandable lots and all existing FEFO/manual consumption and edit actions. Use semantic success, warning and danger colors for expiry labels. Legacy pages share neutral colors; layout redesigns are separate milestones.
