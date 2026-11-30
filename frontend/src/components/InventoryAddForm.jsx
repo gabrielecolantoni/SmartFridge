@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./InventoryAddForm.css";
 
 function todayLocal() {
@@ -11,9 +11,10 @@ function todayLocal() {
   return `${year}-${month}-${day}`;
 }
 
-export default function InventoryAddForm({ product }) {
+export default function InventoryAddForm({ product, onBusyChange }) {
+  const saveRef = useRef(false);
   const [quantity, setQuantity] = useState("");
-  const [unit, setUnit] = useState("g");
+  const [unit, setUnit] = useState(product?.nutrition_basis === "100ml" ? "ml" : "g");
   const [location, setLocation] = useState("Dispensa");
   const [purchaseDate, setPurchaseDate] = useState(todayLocal);
   const [expiryDate, setExpiryDate] = useState("");
@@ -27,6 +28,7 @@ export default function InventoryAddForm({ product }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (saveRef.current) return;
 
     setMessage("");
     setSuccess(false);
@@ -59,8 +61,10 @@ export default function InventoryAddForm({ product }) {
       expiry_date: expiryDate || null
     };
 
+    saveRef.current = true;
+    setSaving(true);
+    onBusyChange?.(true);
     try {
-      setSaving(true);
 
       const response = await fetch("/api/inventory", {
         method: "POST",
@@ -98,7 +102,9 @@ export default function InventoryAddForm({ product }) {
       );
 
     } finally {
+      saveRef.current = false;
       setSaving(false);
+      onBusyChange?.(false);
     }
   }
 
