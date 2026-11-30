@@ -26,6 +26,24 @@ export default function ScannerPage() {
   const controlsRef = useRef(null);
   const scanningRef = useRef(false);
   const lookupRef = useRef(false);
+  const creationRef = useRef(false);
+  const [creationBusy, setCreationBusy] = useState(false);
+
+  function handleCreationBusy(busy) {
+    creationRef.current = busy;
+    setCreationBusy(busy);
+  }
+
+  function handleProductCreated(created) {
+    setProduct({ ...created, nutrition: {
+      kcal: created.kcal_100g,
+      protein: created.protein_100g,
+      carbs: created.carbs_100g,
+      fat: created.fat_100g
+    }});
+    setUnknownBarcode(null);
+    setMessage("Prodotto salvato! Ora puoi aggiungere un lotto.");
+  }
 
   const [scanning, setScanning] = useState(false);
   const [barcode, setBarcode] = useState("");
@@ -115,7 +133,7 @@ export default function ScannerPage() {
 
   async function lookupProduct(code) {
 
-    if (lookupRef.current) {
+    if (lookupRef.current || creationRef.current) {
       return;
     }
 
@@ -186,7 +204,7 @@ export default function ScannerPage() {
 
 
   async function startScanner() {
-    if (lookupRef.current) {
+    if (lookupRef.current || creationRef.current) {
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -427,7 +445,7 @@ async function loadCameras() {
 
         <button
           className="primary"
-          disabled={loading}
+          disabled={loading || creationBusy}
           onClick={
             scanning ? stopScanner : startScanner
           }
@@ -456,12 +474,12 @@ async function loadCameras() {
               placeholder="Codice EAN / UPC"
               value={barcode}
               onChange={(e) => setBarcode(e.target.value)}
-              disabled={loading}
+              disabled={loading || creationBusy}
             />
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || creationBusy}
             >
               {loading ? "Ricerca in corso..." : "Cerca"}
             </button>
@@ -536,7 +554,10 @@ async function loadCameras() {
 
       {unknownBarcode && (
         <UnknownBarcodeCard
+          key={unknownBarcode}
           barcode={unknownBarcode}
+          onCreated={handleProductCreated}
+          onBusyChange={handleCreationBusy}
         />
       )}
     </main>

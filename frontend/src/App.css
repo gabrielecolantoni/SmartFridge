@@ -240,3 +240,26 @@ input {
   font-family: monospace;
   overflow-wrap: anywhere;
 }
+
+.product-create-form fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.product-create-form label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.product-create-form input,
+.product-create-form select {
+  width: 100%;
+  box-sizing: border-box;
+}
+.product-create-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
