@@ -7,6 +7,7 @@ const menuItems = [
   { path: "/", label: "Dashboard", icon: "🏠", end: true },
   { path: "/scanner", label: "Scanner", icon: "📷" },
   { path: "/inventory", label: "Inventario", icon: "📦" },
+  { path: "/catalog", label: "Catalogo", icon: "📚" },
   { path: "/consumptions", label: "Consumi", icon: "🍽️" },
   { path: "/settings", label: "Impostazioni", icon: "⚙️" }
 ];
