@@ -119,13 +119,13 @@ input {
   padding: 12px;
   border: 1px solid var(--sf-border);
   background: var(--sf-bg);
-  color: white;
+  color: var(--sf-text);
   border-radius: 10px;
 }
 
 .input-row button {
   background: var(--sf-elevated);
-  color: white;
+  color: var(--sf-text);
 }
 
 .product img {
@@ -184,7 +184,7 @@ input {
   background: var(--sf-elevated);
   border: 1px solid var(--sf-border);
   border-radius: 10px;
-  color: white;
+  color: var(--sf-text);
   width: 100%;
 }
 
@@ -203,8 +203,8 @@ input {
   padding: 0 4px;
   box-sizing: border-box;
   border-radius: 10px;
-  background: #d6a044;
-  color: #172019;
+  background: var(--sf-warning);
+  color: var(--sf-on-warning);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -212,12 +212,12 @@ input {
 .unknown-barcode-card {
   padding: 16px;
   margin: 16px 0;
-  border: 1px solid #d6a044;
+  border: 1px solid var(--sf-warning);
   border-radius: 12px;
 }
 
 .unknown-barcode-card h3 {
-  color: #f4d68a;
+  color: var(--sf-warning);
   margin-top: 0;
 }
 
