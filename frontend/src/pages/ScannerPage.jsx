@@ -152,7 +152,19 @@ export default function ScannerPage() {
   }
 
   useEffect(() => {
+    function pauseCapture() {
+      if (!scanningRef.current && !controlsRef.current) return;
+      stopScanner();
+      setMessage("Scansione sospesa. Avvia la fotocamera per continuare.");
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") pauseCapture();
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", pauseCapture);
     return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", pauseCapture);
       scanningRef.current = false;
       controlsRef.current?.stop();
       controlsRef.current = null;

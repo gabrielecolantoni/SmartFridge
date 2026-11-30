@@ -28,3 +28,9 @@
   .sf-nav-scan .sf-nav-icon { padding:8px; border-radius:14px; }
   .sf-nav-label { overflow-wrap:anywhere; }
 }
+
+@media (max-width:760px) {
+  .sf-navbar { padding-left:max(8px,env(safe-area-inset-left,0px)); padding-right:max(8px,env(safe-area-inset-right,0px)); }
+  .sf-nav-link { min-width:0; }
+  .sf-header-actions { flex-wrap:wrap; }
+}

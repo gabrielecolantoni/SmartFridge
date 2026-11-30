@@ -22,7 +22,7 @@ export default function Navbar({ dashboard, theme, onThemeChange }) {
         </NavLink>
         <div className="sf-header-actions">
           {dashboard && (
-            <select className="sf-theme-select" aria-label="Tema Dashboard" value={theme}
+            <select className="sf-theme-select" aria-label="Tema applicazione" value={theme}
               onChange={event => onThemeChange(event.target.value)}>
               <option value="dark">Scuro</option>
               <option value="light">Chiaro</option>

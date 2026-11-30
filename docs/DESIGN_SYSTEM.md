@@ -105,3 +105,22 @@ expiry_date field only; there is no persisted estimate provenance yet.
 These are user-defined reminders, not validated food safety lifetimes.
 The date on packaging takes precedence. If the rule endpoint fails, manual lot
 entry remains available. API callers can still explicitly supply a date or null.
+
+
+## App-wide polish (7.8.4)
+This section supersedes earlier Dashboard-only theme restrictions.
+Dark remains the default; light and system preferences now apply to every
+route using existing local storage. Shared foreground/background tokens
+cover text, links, input controls, and status colors. The camera preview
+remains dark for visibility. Token contrast tests check normal text pairs
+against 4.5:1; this is not a full accessibility audit.
+Mobile input/select/textarea text is at least 16px, controls have visible
+keyboard focus, and bottom navigation respects horizontal and bottom safe
+areas. Respect reduced-motion preferences. A skip link and main landmark
+allow keyboard access; route path changes update the title, scroll to the
+top and focus the main region (query-only changes do not reset scroll).
+The scanner route loads lazily, with a loading status and page error
+boundary; navigation remains accessible on render/chunk errors.
+Camera capture is suspended when the document becomes hidden or pagehide
+fires, and requires explicit restart. No backend or database changes.
+No service worker or offline mutation queue yet.

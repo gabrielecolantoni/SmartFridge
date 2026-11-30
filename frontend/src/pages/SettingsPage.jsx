@@ -60,12 +60,12 @@ export default function SettingsPage({ theme, onThemeChange }) {
     <p className="settings-intro">Preferenze e gestione delle regole di SmartFridge.</p>
     <section className="panel settings-section">
       <h3><SfIcon name="settings"/> Aspetto</h3>
-      <label>Tema Dashboard
+      <label>Tema applicazione
         <select value={theme} onChange={event => onThemeChange(event.target.value)}>
           <option value="dark">Scuro</option><option value="light">Chiaro</option><option value="system">Sistema</option>
         </select>
       </label>
-      <small>Preferenza locale al dispositivo. Le pagine operative restano scure per ora.</small>
+      <small>Preferenza locale al dispositivo, applicata a tutte le pagine.</small>
     </section>
     <section className="panel settings-section">
       <h3><SfIcon name="bell"/> Scadenze e notifiche</h3>
