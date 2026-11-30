@@ -69,6 +69,7 @@ export default function ScannerPage() {
     setProduct(null);
     setUnknownBarcode(null);
     setMessage("");
+    setManualOpen(false);
     setShowBarcodeFree(true);
   }
 
@@ -172,8 +173,6 @@ export default function ScannerPage() {
     }
 
     lookupRef.current = true;
-
-    setManualOpen(false);
     setShowBarcodeFree(false);
     setUnknownBarcode(null);
     stopScanner();
@@ -201,6 +200,7 @@ export default function ScannerPage() {
         );
       }
 
+      setManualOpen(false);
       setProduct(foundProduct);
       setMessage("Prodotto trovato!");
 
@@ -208,6 +208,7 @@ export default function ScannerPage() {
 
       if (isUnknownBarcode(error)) {
 
+        setManualOpen(false);
         setUnknownBarcode(normalizedCode);
 
         return;
