@@ -249,3 +249,11 @@ class ExpiryAlert(Base):
     )
 
     batch: Mapped["InventoryBatch"] = relationship()
+
+
+class CategoryRule(Base):
+    __tablename__ = "category_rules"
+
+    key: Mapped[str] = mapped_column(String(200), primary_key=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    default_expiry_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
