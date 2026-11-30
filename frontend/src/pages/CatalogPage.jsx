@@ -113,8 +113,8 @@ export default function CatalogPage() {
   const selected = products.find(product => product.id === selectedId);
   const stats = getCatalogStats(products);
   const categories = getCatalogCategories(products);
-  const visible = filterCatalog(products, filters);
   const categoryFilter = categories.includes(filters.category) ? filters.category : "";
+  const visible = filterCatalog(products, { ...filters, category: categoryFilter });
 
   return (
     <section className="catalog-page">
