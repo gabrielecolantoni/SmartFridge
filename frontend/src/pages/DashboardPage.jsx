@@ -161,8 +161,8 @@ export default function DashboardPage() {
         <div>
 
           <span className="dashboard-eyebrow">LA TUA DISPENSA DIGITALE</span>
-          <h2>La tua cucina, sotto controllo.</h2>
-          <p>Inventario, scadenze e nutrizione in un unico posto.</p>
+          <h2><span className="dashboard-desktop-title">La tua cucina, sotto controllo.</span><span className="dashboard-mobile-title">Panoramica</span></h2>
+          <p className="dashboard-intro">Inventario, scadenze e nutrizione in un unico posto.</p>
 
           {inventory?.today && (
             <p>
