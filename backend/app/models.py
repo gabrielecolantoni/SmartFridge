@@ -257,3 +257,15 @@ class CategoryRule(Base):
     key: Mapped[str] = mapped_column(String(200), primary_key=True)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     default_expiry_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class DiscardEvent(Base):
+    __tablename__ = "discard_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    batch_id: Mapped[int] = mapped_column(ForeignKey("inventory_batches.id"), index=True)
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.id"))
+    quantity: Mapped[float] = mapped_column(Float)
+    unit: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(String(20))
+    discarded_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)

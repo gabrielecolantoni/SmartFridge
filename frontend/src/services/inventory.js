@@ -23,3 +23,10 @@ export function updateInventoryBatch(batchId, payload) {
     }
   );
 }
+
+export function discardInventoryBatch(batchId, expectedQuantity, reason) {
+  return apiRequest("/inventory/" + encodeURIComponent(batchId) + "/discard", {
+    method: "POST",
+    body: { expected_quantity: expectedQuantity, reason }
+  });
+}

@@ -28,11 +28,11 @@ export function buildInventoryEntries(products, batches) {
   return entries.sort((a,b)=>a.name.localeCompare(b.name,"it",{sensitivity:"base"}) || a.key.localeCompare(b.key));
 }
 
-export function visibleInventoryEntries(entries, {category=ALL_CATEGORY, search="", adding=false, showEmpty=false}={}) {
+export function visibleInventoryEntries(entries, {category=ALL_CATEGORY, search="", adding=false, showEmpty=false, allProducts=false}={}) {
   const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   const terms=normalize(search).split(/\s+/).filter(Boolean);
   return entries.filter(entry => {
-    if (adding ? !entry.product : !entry.group || (!showEmpty && !entry.group.active_batches)) return false;
+    if (adding ? !entry.product : allProducts ? !entry.product && !entry.group : !entry.group || (!showEmpty && !entry.group.active_batches)) return false;
     if (category !== ALL_CATEGORY && entry.category.key !== category) return false;
     const haystack=normalize([entry.name,entry.product?.brand,entry.category.name,entry.product?.barcode ?? entry.group?.barcode].join(" "));
     return terms.every(term=>haystack.includes(term));

@@ -15,7 +15,6 @@ import PwaStatus from "./components/PwaStatus";
 import DashboardPage from "./pages/DashboardPage";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import "./pages/ScannerPage.css";
-import CatalogPage from "./pages/CatalogPage";
 import InventoryPage from "./pages/InventoryPage";
 import ConsumptionsPage from "./pages/ConsumptionsPage";
 import SettingsPage from "./pages/SettingsPage";
@@ -80,7 +79,7 @@ function AppShell() {
 
               <Route
                 path="/catalog"
-                element={<CatalogPage />}
+                element={<Navigate to="/inventory?scope=all" replace />}
               />
 
               <Route

@@ -1,4 +1,7 @@
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime, timezone
+from typing import Literal
+from zoneinfo import ZoneInfo
+from pydantic import BaseModel, ConfigDict, Field
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -173,3 +176,51 @@ def add_inventory(
     db.refresh(new_batch)
 
     return new_batch
+
+
+class DiscardRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_quantity: float = Field(gt=0, allow_inf_nan=False)
+    reason: Literal["expired", "other"]
+
+
+@router.post("/inventory/{batch_id}/discard")
+def discard_inventory_batch(
+    batch_id: int,
+    request: DiscardRequest,
+    db: Session = Depends(get_db),
+):
+    # Serialize with FEFO/cancellation and reject stale confirmations.
+    try:
+        db.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        batch = db.get(models.InventoryBatch, batch_id)
+        if batch is None:
+            raise HTTPException(404, "Lotto non trovato")
+        if batch.quantity_remaining <= 0 or batch.quantity_remaining != request.expected_quantity:
+            raise HTTPException(409, "La disponibilità è cambiata. Aggiorna l'inventario prima di confermare.")
+        today = datetime.now(ZoneInfo("Europe/Rome")).date()
+        if request.reason == "expired" and (batch.expiry_date is None or batch.expiry_date >= today):
+            raise HTTPException(409, "Il lotto non risulta scaduto. Aggiorna l'inventario.")
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        event = models.DiscardEvent(
+            batch_id=batch.id, product_id=batch.product_id,
+            quantity=batch.quantity_remaining, unit=batch.unit,
+            reason=request.reason, discarded_at=now,
+        )
+        db.add(event)
+        batch.quantity_remaining = 0
+        alert = db.query(models.ExpiryAlert).filter_by(batch_id=batch.id).first()
+        if alert is not None and alert.is_active:
+            alert.is_active = False
+            alert.updated_at = now
+        db.flush()
+        result = {
+            "discard_id": event.id, "batch_id": batch.id,
+            "quantity_discarded": event.quantity, "unit": event.unit,
+            "quantity_remaining": 0, "reason": event.reason,
+        }
+        db.commit()
+        return result
+    except Exception:
+        db.rollback()
+        raise
