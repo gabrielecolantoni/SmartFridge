@@ -132,12 +132,14 @@ export default function InventoryPage() {
       if(value==null||value==="")next.delete(key);else next.set(key,value);
     }
     setParams(next,{replace});
+    if (!replace) window.scrollTo(0,0);
   }
   function refresh(){setLoading(true);setVersion(v=>v+1);}
   function onSaved(key,message,result){
     setFeedback({key,message,result});
     setOperation(false);
     if(adding)navigate({mode:null},{replace:true});
+    window.scrollTo(0,0);
     refresh();
   }
   function startAdd(){navigate({mode:"add",product:null,search:null,category:null});}
