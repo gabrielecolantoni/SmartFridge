@@ -73,5 +73,6 @@ test("discarded zero-quantity batch disappears from stock but retains catalog pr
   const historical=visibleInventoryEntries(updated,{allProducts:true}).find(e=>e.product?.id===1);
   assert.equal(stockSummary(historical.group),"Esaurito");
   assert.equal(historical.group.batches.length,3);
-  assert.equal(historical.group.batches.reduce((sum,lot)=>sum+lot.quantity_discarded,0),302);
+  assert.equal(historical.group.batches.filter(lot=>lot.unit==="g").reduce((sum,lot)=>sum+lot.quantity_discarded,0),300);
+  assert.equal(historical.group.batches.find(lot=>lot.unit==="pcs").quantity_discarded,2);
 });
