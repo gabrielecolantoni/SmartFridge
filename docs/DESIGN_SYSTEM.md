@@ -147,3 +147,29 @@ No backend, database, dependency or PWA policy changes. Both inventory and
 catalog reads must succeed; otherwise show a retryable error instead of
 presenting incomplete stock as empty. Existing browser/global navigation
 can leave a form; in-page controls are hidden during mutations/forms.
+
+
+## Unified inventory (7.8.5b)
+Inventory replaces the separate catalog route in navigation; /catalog redirects
+to /inventory?scope=all. Four bottom navigation items remain. Scope In stock
+shows only active lots (including expired stock needing review). Tutti i prodotti
+also includes exhausted and never-stocked catalog entries. Category grid and
+search remain common. The product detail contains a compact metadata/nutrition
+disclosure and actions for product editing and selective OFF comparison.
+Manual product creation uses the shared ProductForm; scanner and add-lot
+selection remain accessible. The former standalone catalog statistics and
+advanced filters are not shown in this simplified flow.
+
+Discard is distinct from consumption. POST /inventory/{batch_id}/discard takes
+expected_quantity and reason (expired or other). A SQLite immediate transaction
+checks the current remaining quantity and expiry where applicable, records a
+DiscardEvent for the full remaining amount, sets remaining to zero and resolves
+an active expiry alert. No product, batch or consumption event is deleted.
+Existing startup create_all adds discard_events without changing other tables.
+GET /inventory includes cumulative quantity_discarded per lot; closed lots
+are hidden by default and accessible from product detail. Prior consumed
+quantity can still be restored by existing consumption cancellation; this
+does not restore discarded quantity. A restored lot can become active again
+and alerts are recalculated by the existing process. No discard undo UI,
+partial discard, or standalone waste dashboard yet. A network failure may
+occur after commit; refresh before retrying. No change to PWA caching policy.
