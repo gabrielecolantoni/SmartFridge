@@ -22,10 +22,10 @@ const actions = [
     description: "Consulta cronologia e nutrizione"
   },
   {
-    path: "/catalog",
-    icon: "book",
-    title: "Catalogo prodotti",
-    description: "Consulta e modifica gli alimenti"
+    path: "/inventory?mode=add",
+    icon: "box",
+    title: "Aggiungi lotto",
+    description: "Rifornisci un prodotto già registrato"
   }
 ];
 
