@@ -71,3 +71,9 @@
   .inv-product-metadata .catalog-nutrients { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .inv-nav .inventory-header-actions button { padding:9px 10px; font-size:.85rem; }
 }
+
+.inv-nav .product-create-form { margin:0; }
+.inv-nav .product-create-form label { margin:0; font-size:.88rem; color:var(--sf-muted); }
+.inv-nav .product-create-form select { border:1px solid var(--sf-border); border-radius:10px; padding:10px; font:inherit; }
+.sf-app .inv-nav .product-create-form button[type=submit],.sf-app .inv-nav .off-apply { background:var(--sf-accent); color:var(--sf-on-accent); }
+.inv-nav .off-refresh-panel { max-width:880px; margin-inline:auto; }
