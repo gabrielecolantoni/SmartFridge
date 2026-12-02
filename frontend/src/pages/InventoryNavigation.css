@@ -54,3 +54,20 @@
 @media(max-width:350px) {
   .inv-nav .inventory-form-grid,.inv-nav-actions { grid-template-columns:1fr; }
 }
+
+
+.inv-nav .inventory-header-actions { flex-wrap:wrap; }
+.inv-nav .inv-scope { margin:8px 0 14px; }
+.inv-nav-scope-hint { color:var(--sf-muted); font-size:.84rem; margin-top:18px; }
+.inv-product-metadata { margin:14px 0 18px; padding:14px; border:1px solid var(--sf-border); background:var(--sf-surface); border-radius:16px; }
+.inv-product-metadata summary { cursor:pointer; padding:8px 0; font-weight:650; }
+.inv-product-metadata h3 { font-size:1rem; }
+.inv-product-metadata small { color:var(--sf-muted); }
+.inv-create-product { max-width:880px; margin:auto; }
+.sf-app .inventory-discard-button { border:1px solid var(--sf-danger); color:var(--sf-danger); background:transparent; min-height:44px; }
+.inventory-batch-card .inventory-discard-button { width:100%; margin-top:12px; }
+.inv-discard { border-color:var(--sf-danger); }
+@media(max-width:760px) {
+  .inv-product-metadata .catalog-nutrients { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .inv-nav .inventory-header-actions button { padding:9px 10px; font-size:.85rem; }
+}
