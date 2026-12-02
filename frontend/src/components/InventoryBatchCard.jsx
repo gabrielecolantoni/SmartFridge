@@ -13,7 +13,8 @@ function formatDate(value) {
 export default function InventoryBatchCard({
   batch,
   onEdit,
-  onConsume
+  onConsume,
+  onDiscard
 }) {
   const isEmpty = Number(batch.quantity_remaining) <= 0;
   const expiryStatus = getExpiryStatus(batch.expiry_date);
@@ -65,9 +66,11 @@ export default function InventoryBatchCard({
 
       {isEmpty && (
         <span className="inventory-batch-empty">
-          Lotto esaurito
+          {Number(batch.quantity_discarded)>0 ? "Lotto chiuso" : "Lotto esaurito"}
         </span>
       )}
+
+      {Number(batch.quantity_discarded)>0 && <p className="inventory-batch-id">Quantità scartata: {batch.quantity_discarded} {batch.unit}</p>}
 
       {onEdit && (
         <button
@@ -88,6 +91,7 @@ export default function InventoryBatchCard({
             Consuma da questo lotto
           </button>
         )}
+      {onDiscard && !isEmpty && <button type="button" className="inventory-discard-button" onClick={()=>onDiscard(batch)}>Scarta lotto</button>}
     </article>
   );
 }
