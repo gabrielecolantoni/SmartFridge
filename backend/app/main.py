@@ -4,6 +4,7 @@ import httpx
 import math
 import re
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy import func
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session, joinedload
 
@@ -322,6 +323,9 @@ def get_inventory(db: Session = Depends(get_db)):
         .all()
     )
 
+    discarded = dict(db.query(models.DiscardEvent.batch_id, func.sum(models.DiscardEvent.quantity))
+                     .group_by(models.DiscardEvent.batch_id).all())
+
     return [
         {
             "batch_id": batch.id,
@@ -330,6 +334,7 @@ def get_inventory(db: Session = Depends(get_db)):
             "barcode": batch.product.barcode,
             "quantity_initial": batch.quantity_initial,
             "quantity_remaining": batch.quantity_remaining,
+            "quantity_discarded": discarded.get(batch.id, 0),
             "unit": batch.unit,
             "purchase_date": batch.purchase_date,
             "expiry_date": batch.expiry_date,
