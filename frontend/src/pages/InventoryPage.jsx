@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { getInventory } from "../services/inventory";
 import { getProducts } from "../services/products";
@@ -42,6 +42,7 @@ function ProductDetail({entry,batches,adding,onBack,onSaved,feedback,onDismiss,o
   const lots=group?.batches ?? [];
   const active=lots.filter(lot=>Number(lot.quantity_remaining)>0);
   const exhausted=lots.length-active.length;
+  const activeLocations=[...new Set(active.map(lot=>lot.location).filter(Boolean))].sort();
   const canConsume=active.some(lot=>getExpiryStatus(lot.expiry_date)!=="expired");
   useEffect(()=>{
     onOperationChange(Boolean(action));
@@ -75,7 +76,7 @@ function ProductDetail({entry,batches,adding,onBack,onSaved,feedback,onDismiss,o
     {feedback?.result && <ConsumptionResult result={feedback.result.result} mode={feedback.result.mode} onClose={onDismiss}/>}
     <div className="inv-nav-summary">
       <small>Disponibilità</small><strong>{stockSummary(group)}</strong>
-      <span>{active.length} lotti attivi{group?.locations.length ? " · "+group.locations.join(", ") : ""}</span>
+      <span>{active.length} lotti attivi{activeLocations.length ? " · "+activeLocations.join(", ") : ""}</span>
       <ExpiryHint group={group}/>
     </div>
     <div className="inv-nav-actions">
@@ -108,6 +109,8 @@ export default function InventoryPage() {
   const hasCategory=params.has("category");
   const search=params.get("search") || "";
   const productKey=params.get("product");
+  const currentView=useRef({productKey,adding});
+  currentView.current={productKey,adding};
 
   useEffect(()=>{
     const controller=new AbortController();
@@ -138,7 +141,7 @@ export default function InventoryPage() {
   function onSaved(key,message,result){
     setFeedback({key,message,result});
     setOperation(false);
-    if(adding)navigate({mode:null},{replace:true});
+    if(adding && currentView.current.adding && currentView.current.productKey===key)navigate({mode:null},{replace:true});
     window.scrollTo(0,0);
     refresh();
   }
@@ -159,6 +162,7 @@ export default function InventoryPage() {
       {(hasCategory||productKey) && <><span aria-hidden="true">/</span><button type="button" onClick={()=>navigate({category,product:null})}>{categoryName}</button></>}
       {selected && <><span aria-hidden="true">/</span><span>{selected.name}</span></>}
     </nav>}
+    {!inForm && selected && <button type="button" className="inv-nav-back" onClick={backToList}>← Torna ai prodotti</button>}
     {!inForm && adding && <button type="button" className="inv-nav-back" onClick={()=>navigate({mode:null,category:null,product:null,search:null})}>← Torna all'inventario</button>}
     {loading && <p role="status">Caricamento inventario...</p>}
     {!loading && error && <div className="inventory-error" role="alert">{error} <button type="button" onClick={refresh}>Riprova</button></div>}
