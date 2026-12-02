@@ -13,7 +13,7 @@ function todayLocal() {
   return `${year}-${month}-${day}`;
 }
 
-export default function InventoryAddForm({ product, onBusyChange }) {
+export default function InventoryAddForm({ product, onBusyChange, onSaved }) {
   const saveRef = useRef(false);
   const [quantity, setQuantity] = useState("");
   const [unit, setUnit] = useState(product?.nutrition_basis === "100ml" ? "ml" : "g");
@@ -101,6 +101,7 @@ export default function InventoryAddForm({ product, onBusyChange }) {
       // Prepara il modulo per un eventuale altro lotto
       setQuantity("");
       setManualExpiry(null);
+      onSaved?.(data);
 
     } catch (error) {
       setMessage(
