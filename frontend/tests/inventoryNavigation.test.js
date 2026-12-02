@@ -56,3 +56,22 @@ test("empty catalog and inventory still expose All and no false stock",()=>{
   assert.deepEqual(visibleInventoryEntries([],{adding:true}),[]);
   assert.equal(stockSummary(null),"Esaurito");
 });
+
+
+test("unified all-products scope includes never-stocked, exhausted and unmatched records",()=>{
+  const all=visibleInventoryEntries(entries,{allProducts:true});
+  assert.equal(all.length,7);
+  assert.equal(inventoryCategories(entries,{allProducts:true})[0].count,7);
+  assert.equal(visibleInventoryEntries(entries,{allProducts:true,category:"category:pasta e riso"})[0].product.id,4);
+  assert.equal(visibleInventoryEntries(entries,{allProducts:true,adding:true}).length,6);
+});
+
+test("discarded zero-quantity batch disappears from stock but retains catalog product",()=>{
+  const discarded=batches.map(lot=>lot.product_id===1?{...lot,quantity_remaining:0,quantity_discarded:lot.quantity_remaining}:lot);
+  const updated=buildInventoryEntries(products,discarded);
+  assert.ok(!visibleInventoryEntries(updated).some(e=>e.product?.id===1));
+  const historical=visibleInventoryEntries(updated,{allProducts:true}).find(e=>e.product?.id===1);
+  assert.equal(stockSummary(historical.group),"Esaurito");
+  assert.equal(historical.group.batches.length,3);
+  assert.equal(historical.group.batches.reduce((sum,lot)=>sum+lot.quantity_discarded,0),302);
+});
