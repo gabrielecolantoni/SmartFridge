@@ -124,3 +124,26 @@ boundary; navigation remains accessible on render/chunk errors.
 Camera capture is suspended when the document becomes hidden or pagehide
 fires, and requires explicit restart. No backend or database changes.
 No service worker or offline mutation queue yet.
+
+
+## Inventory category navigation (7.8.5a)
+Supersedes expandable product cards and top-level inventory filters.
+The root shows a responsive category grid (All, categories present in the
+catalog, and uncategorized products when applicable). Counts represent
+eligible products, not batches. Categories without stock can remain visible
+with zero count. Search is global from the root and scoped after selecting
+a category; query parameters preserve deep links and browser history.
+The ordinary inventory lists products with active batches, including expired
+stock for review; a switch exposes historically stocked exhausted products.
+Product detail shows stock per unit, earliest active expiry, full lot actions
+and optional exhausted lots. FEFO uses the complete inventory as before.
+Add lot opens the same category/product selection flow against the full
+catalog, including products that have never been stocked; unknown products
+link to the Scanner. Selecting a product opens the shared lot form with
+category expiry defaults. Save returns to product detail and refetches stock.
+Existing products and inventory are joined by ID; missing catalog entries
+remain visible with fallback metadata and cannot be restocked from this view.
+No backend, database, dependency or PWA policy changes. Both inventory and
+catalog reads must succeed; otherwise show a retryable error instead of
+presenting incomplete stock as empty. Existing browser/global navigation
+can leave a form; in-page controls are hidden during mutations/forms.
