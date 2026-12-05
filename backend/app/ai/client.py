@@ -19,6 +19,7 @@ from .config import (
 
 from .prompts import SYSTEM_PROMPT
 from .schemas import ChatRequest
+from .context import InventoryContext, MAX_INPUT_CHARS
 
 logger = logging.getLogger(__name__)
 
@@ -52,19 +53,25 @@ def create_client():
 
 def build_payload(
     request: ChatRequest,
-    stream: bool = False
+    stream: bool = False,
+    *, context: InventoryContext
 ):
-    messages = [
-        {
-            "role": "system",
-            "content": SYSTEM_PROMPT
-        }
-    ]
+    snapshot = context.as_prompt()
+    messages = [{"role": "system", "content": SYSTEM_PROMPT + "\nSNAPSHOT JSON:\n" + snapshot}]
 
-    messages.extend(
-        item.model_dump()
-        for item in request.history
-    )
+    # Preserve the latest complete turns within the combined character budget.
+    remaining = MAX_INPUT_CHARS - len(snapshot) - len(request.message)
+    history = []
+    for i in range(len(request.history) - 1, 0, -2):
+        user, assistant = request.history[i - 1:i + 1]
+        if user.role != "user" or assistant.role != "assistant":
+            break
+        size = len(user.content) + len(assistant.content)
+        if size > remaining:
+            break
+        history[0:0] = [user.model_dump(), assistant.model_dump()]
+        remaining -= size
+    messages.extend(history)
 
     messages.append({
         "role": "user",
@@ -142,11 +149,11 @@ async def get_models():
             "Impossibile raggiungere Ollama"
         ) from exc
 
-async def generate_chat(request: ChatRequest):
+async def generate_chat(request: ChatRequest, context: InventoryContext):
 
     payload = build_payload(
         request,
-        stream=False
+        stream=False, context=context
     )
 
     async with generation_slot():
@@ -178,6 +185,7 @@ async def generate_chat(request: ChatRequest):
 
                     "response": result["message"]["content"],
 
+                    "inventory_context": context.metadata(),
                     **extract_metrics(result)
                 }
 
@@ -195,11 +203,11 @@ async def generate_chat(request: ChatRequest):
                 "Generazione della risposta non riuscita"
             ) from exc
 
-async def stream_chat(request: ChatRequest):
+async def stream_chat(request: ChatRequest, context: InventoryContext):
 
     payload = build_payload(
         request,
-        stream=True
+        stream=True, context=context
     )
 
     async with generation_slot():
@@ -241,6 +249,7 @@ async def stream_chat(request: ChatRequest):
                             yield {
                                 "type": "done",
                                 "model": AI_MODEL,
+                                "inventory_context": context.metadata(),
                                 **extract_metrics(chunk)
                             }
 
