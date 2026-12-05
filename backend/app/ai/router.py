@@ -1,9 +1,11 @@
 import json
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
+from starlette.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 
 from .config import AI_MODEL
+from .context import load_inventory_context, InventoryContextError
 
 from .schemas import (
     ChatRequest,
@@ -65,6 +67,21 @@ async def ai_models():
             detail=str(exc)
         ) from exc
 
+async def current_context(request: ChatRequest):
+    try:
+        return await run_in_threadpool(load_inventory_context, request)
+    except InventoryContextError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@router.get("/inventory-context")
+async def ai_inventory_context(message: str = Query("Cosa ho in inventario?", min_length=1, max_length=1500)):
+    if not message.strip():
+        raise HTTPException(status_code=422, detail="Messaggio vuoto")
+    context = await current_context(ChatRequest(message=message))
+    return context.as_dict()
+
+
 @router.post(
     "/chat",
     response_model=ChatResponse
@@ -72,7 +89,8 @@ async def ai_models():
 async def ai_chat(request: ChatRequest):
 
     try:
-        return await generate_chat(request)
+        context = await current_context(request)
+        return await generate_chat(request, context)
 
     except OllamaBusyError as exc:
         raise HTTPException(
@@ -89,10 +107,12 @@ async def ai_chat(request: ChatRequest):
 @router.post("/chat/stream")
 async def ai_chat_stream(request: ChatRequest):
 
+    context = await current_context(request)
+
     async def event_generator():
 
         try:
-            async for event in stream_chat(request):
+            async for event in stream_chat(request, context):
 
                 yield json.dumps(
                     event,

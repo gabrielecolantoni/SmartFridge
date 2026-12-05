@@ -5,9 +5,9 @@ import "./AssistantPage.css";
 
 const STORAGE_KEY = "smartfridge_ai_chat_v1";
 const EXAMPLES = [
-  "Come posso organizzare la dispensa?",
-  "Come posso ridurre gli sprechi alimentari?",
-  "Suggeriscimi una ricetta con pasta, ricotta e zucchine."
+  "Cosa ho attualmente in frigorifero?",
+  "Quali prodotti devo consumare prima?",
+  "Cosa posso cucinare con quello che ho?"
 ];
 
 function loadMessages() {
@@ -120,7 +120,8 @@ export default function AssistantPage() {
           update(m => ({ ...m, status: "complete", metrics: {
             seconds: chunk.duration_seconds,
             speed: chunk.tokens_per_second,
-            reason: chunk.done_reason
+            reason: chunk.done_reason,
+            inventory: chunk.inventory_context
           }}));
           setHealth({ status: "online", model: chunk.model });
         }
@@ -163,7 +164,7 @@ export default function AssistantPage() {
           <button type="button" onClick={newConversation} disabled={busy || (!messages.length && !draft)}>Nuova chat</button>
         </div>
       </div>
-      <p className="ai-notice">Elaborazione locale sul Raspberry Pi. L'assistente non ha ancora accesso al tuo inventario: indica gli ingredienti nelle richieste.</p>
+      <p className="ai-notice">Elaborazione locale sul Raspberry Pi. L'assistente consulta le scorte aggiornate a ogni domanda, in sola lettura. I consigli possono essere incompleti: verifica sempre i dati nell'inventario.</p>
       <div className="ai-panel">
         <div className="ai-log" ref={log} role="log" aria-label="Conversazione" aria-live="off"
           onScroll={event => {
@@ -190,6 +191,10 @@ export default function AssistantPage() {
             </div>
             {m.status === "stopped" && <small className="ai-muted">Generazione interrotta.</small>}
             {m.status === "error" && <small className="ai-muted">Risposta non completata.</small>}
+            {m.status === "complete" && m.metrics?.inventory && <small className="ai-muted">
+              Inventario del {m.metrics.inventory.date} · {m.metrics.inventory.included_products}/{m.metrics.inventory.total_products} prodotti con scorte nel contesto
+              {m.metrics.inventory.partial ? " · Contesto parziale" : ""}
+            </small>}
             {m.status === "complete" && m.metrics && <small className="ai-muted">
               {Number.isFinite(m.metrics.seconds) ? m.metrics.seconds.toFixed(1) + " s" : ""}
               {Number.isFinite(m.metrics.speed) ? " · " + m.metrics.speed.toFixed(1) + " tok/s" : ""}
@@ -213,7 +218,7 @@ export default function AssistantPage() {
             {busy ? <button type="button" onClick={() => active.current?.abort()}>Interrompi</button> :
               <button type="submit" className="primary" disabled={!draft.trim()}>Invia</button>}
           </form>
-          <div className="ai-footer"><small>Memoria limitata alla sessione e agli ultimi turni.</small><small>{draft.length}/{CHAT_LIMITS.message}</small></div>
+          <div className="ai-footer"><small>Memoria di sessione; il contesto inventario ha priorità.</small><small>{draft.length}/{CHAT_LIMITS.message}</small></div>
         </div>
       </div>
     </section>

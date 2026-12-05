@@ -42,6 +42,15 @@ class ChatRequest(BaseModel):
 
         return self
 
+class InventoryContextMetadata(BaseModel):
+    date: str
+    total_groups: int
+    included_groups: int
+    total_products: int
+    included_products: int
+    partial: bool
+
+
 class ChatResponse(BaseModel):
     model: str
     response: str
@@ -49,3 +58,4 @@ class ChatResponse(BaseModel):
     tokens_generated: int
     tokens_per_second: float
     done_reason: str | None = None
+    inventory_context: InventoryContextMetadata | None = None
