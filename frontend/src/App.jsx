@@ -25,7 +25,8 @@ import { AlertsProvider } from "./context/AlertsContext";
 import "./styles/design-system.css";
 
 const ScannerPage = lazy(() => import("./pages/ScannerPage"));
-const PAGE_TITLES = { "/": "Home", "/scanner": "Scanner", "/inventory": "Inventario", "/consumptions": "Consumi", "/catalog": "Catalogo", "/alerts": "Notifiche", "/settings": "Impostazioni" };
+const AssistantPage = lazy(() => import("./pages/AssistantPage"));
+const PAGE_TITLES = { "/": "Home", "/scanner": "Scanner", "/inventory": "Inventario", "/consumptions": "Consumi", "/catalog": "Catalogo", "/alerts": "Notifiche", "/settings": "Impostazioni", "/assistant": "Assistente AI" };
 
 const THEME_KEY = "smartfridge_dashboard_theme";
 function readTheme() {
@@ -91,6 +92,8 @@ function AppShell() {
                 path="/consumptions"
                 element={<ConsumptionsPage />}
               />
+
+              <Route path="/assistant" element={<AssistantPage />} />
 
               <Route
                 path="/alerts"

@@ -7,7 +7,8 @@ const items = [
   { path: "/", label: "Home", icon: "home", end: true },
   { path: "/inventory", label: "Inventario", icon: "box" },
   { path: "/scanner", label: "Scansiona", icon: "scan" },
-  { path: "/consumptions", label: "Consumi", icon: "food" }
+  { path: "/consumptions", label: "Consumi", icon: "food" },
+  { path: "/assistant", label: "AI", icon: "bot" }
 ];
 
 export default function Navbar({ dashboard, theme, onThemeChange }) {
