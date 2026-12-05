@@ -1,4 +1,5 @@
 const paths = {
+  cart: <><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></>,
   bot: <><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3m-2 0h4M7 12h1m8 0h1m-8 5h6M3 14H1m20 0h2"/></>,
   fridge: <><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M5 10h14M9 6v2m0 5v4M8 21.5V23m8-1.5V23"/></>,
   keyboard: <><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 9h1m4 0h1m4 0h1M6 13h1m4 0h1m4 0h1M8 16h8"/></>,

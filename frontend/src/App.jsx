@@ -26,7 +26,8 @@ import "./styles/design-system.css";
 
 const ScannerPage = lazy(() => import("./pages/ScannerPage"));
 const AssistantPage = lazy(() => import("./pages/AssistantPage"));
-const PAGE_TITLES = { "/": "Home", "/scanner": "Scanner", "/inventory": "Inventario", "/consumptions": "Consumi", "/catalog": "Catalogo", "/alerts": "Notifiche", "/settings": "Impostazioni", "/assistant": "Assistente AI" };
+const ShoppingPage = lazy(() => import("./pages/ShoppingPage"));
+const PAGE_TITLES = { "/": "Home", "/scanner": "Scanner", "/inventory": "Inventario", "/consumptions": "Consumi", "/catalog": "Catalogo", "/alerts": "Notifiche", "/settings": "Impostazioni", "/assistant": "Assistente AI", "/shopping": "Lista della spesa" };
 
 const THEME_KEY = "smartfridge_dashboard_theme";
 function readTheme() {
@@ -94,6 +95,7 @@ function AppShell() {
               />
 
               <Route path="/assistant" element={<AssistantPage />} />
+              <Route path="/shopping" element={<ShoppingPage />} />
 
               <Route
                 path="/alerts"

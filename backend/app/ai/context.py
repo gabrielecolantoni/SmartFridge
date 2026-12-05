@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from ..database import SessionLocal
 from ..models import InventoryBatch, Product
 from .schemas import ChatRequest
+from ..shopping import calculate_targets, list_items
 
 LOCAL_TZ = ZoneInfo("Europe/Rome")
 # Character budget is deliberately conservative; it is not a tokenizer.
@@ -68,6 +69,7 @@ class InventoryContext:
     rows: list[list]
     total_products: int
     included_products: int
+    shopping: dict | None = None
 
     def metadata(self) -> dict:
         return {
@@ -81,10 +83,10 @@ class InventoryContext:
 
     def as_prompt(self) -> str:
         # All values are data, including names imported from external sources.
-        return compact({**self.metadata(), "rows": self.rows})
+        return compact({**self.metadata(), "rows": self.rows, **({"shopping": self.shopping} if self.shopping is not None else {})})
 
     def as_dict(self) -> dict:
-        return {**self.metadata(), "columns": list(COLUMNS), "rows": self.rows}
+        return {**self.metadata(), "columns": list(COLUMNS), "rows": self.rows, **({"shopping": self.shopping} if self.shopping is not None else {})}
 
 
 def build_inventory_context(db: Session, request: ChatRequest,
@@ -148,11 +150,27 @@ def build_inventory_context(db: Session, request: ChatRequest,
 
     budget = min(max_chars, MAX_INPUT_CHARS - len(request.message))
     budget = max(0, budget)
+    shopping = None
+    # Include shopping facts only for shopping-related requests; no write tools.
+    shopping_words = {"spesa", "comprare", "acquistare", "acquisti", "lista", "reintegrare", "scorte", "scorta", "rifornire", "comperare", "comprato", "acquistato"}
+    words = set(re.findall(r"[a-z]+", request.message.casefold()))
+    if words & shopping_words:
+        pending = [i for i in list_items(db) if not i["purchased"]]
+        suggestions = [r for r in calculate_targets(db, today) if r["suggested_quantity"] > 0]
+        shopping = {"pending_count": len(pending), "suggestion_count": len(suggestions), "pending": [], "suggestions": []}
+        # Reserve at most ~800 characters for shopping, keep inventory budget intact overall.
+        for key, values in (("pending", [[i["name"], i["quantity"], i["unit"]] for i in pending]),
+                            ("suggestions", [[r["name"], r["suggested_quantity"], r["unit"], r["unknown_expiry_quantity"]] for r in suggestions])):
+            for value in values:
+                shopping[key].append(value)
+                if len(compact(shopping)) > 800:
+                    shopping[key].pop()
+        shopping["partial"] = len(shopping["pending"]) < len(pending) or len(shopping["suggestions"]) < len(suggestions)
     selected = []
     included = 0
 
     def snapshot(rows, count):
-        return InventoryContext(today.isoformat(), len(groups), rows, len(products), count)
+        return InventoryContext(today.isoformat(), len(groups), rows, len(products), count, shopping)
 
     for _, items in sorted(products.items(), key=priority):
         candidate = selected + [row(group) for group in items]

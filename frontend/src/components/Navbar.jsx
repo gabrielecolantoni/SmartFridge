@@ -8,6 +8,7 @@ const items = [
   { path: "/inventory", label: "Inventario", icon: "box" },
   { path: "/scanner", label: "Scansiona", icon: "scan" },
   { path: "/consumptions", label: "Consumi", icon: "food" },
+  { path: "/shopping", label: "Spesa", icon: "cart" },
   { path: "/assistant", label: "AI", icon: "bot" }
 ];
 
