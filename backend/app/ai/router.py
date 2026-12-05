@@ -1,0 +1,126 @@
+import json
+
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
+
+from .config import AI_MODEL
+
+from .schemas import (
+    ChatRequest,
+    ChatResponse
+)
+
+from .client import (
+    get_models,
+    generate_chat,
+    stream_chat,
+    OllamaError,
+    OllamaBusyError
+)
+
+router = APIRouter(
+    prefix="/ai",
+    tags=["AI Assistant"]
+)
+
+@router.get("/health")
+async def ai_health():
+
+    try:
+        models = await get_models()
+
+        if AI_MODEL not in models:
+            raise HTTPException(
+                status_code=503,
+                detail="Modello AI non disponibile"
+            )
+
+        return {
+            "status": "online",
+            "provider": "ollama",
+            "model": AI_MODEL,
+            "model_available": True
+        }
+
+    except OllamaError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc)
+        ) from exc
+
+@router.get("/models")
+async def ai_models():
+
+    try:
+        models = await get_models()
+
+        return {
+            "active_model": AI_MODEL,
+            "available_models": models
+        }
+
+    except OllamaError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc)
+        ) from exc
+
+@router.post(
+    "/chat",
+    response_model=ChatResponse
+)
+async def ai_chat(request: ChatRequest):
+
+    try:
+        return await generate_chat(request)
+
+    except OllamaBusyError as exc:
+        raise HTTPException(
+            status_code=429,
+            detail=str(exc)
+        ) from exc
+
+    except OllamaError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=str(exc)
+        ) from exc
+
+@router.post("/chat/stream")
+async def ai_chat_stream(request: ChatRequest):
+
+    async def event_generator():
+
+        try:
+            async for event in stream_chat(request):
+
+                yield json.dumps(
+                    event,
+                    ensure_ascii=False
+                ) + "\n"
+
+        except OllamaBusyError as exc:
+
+            yield json.dumps({
+                "type": "error",
+                "code": "busy",
+                "message": str(exc)
+            }) + "\n"
+
+        except OllamaError as exc:
+
+            yield json.dumps({
+                "type": "error",
+                "code": "unavailable",
+                "message": str(exc)
+            }) + "\n"
+
+    return StreamingResponse(
+        event_generator(),
+
+        media_type="application/x-ndjson",
+
+        headers={
+            "Cache-Control": "no-store"
+        }
+    )
