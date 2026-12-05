@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import SfIcon from "../components/SfIcon";
 import { CHAT_LIMITS, buildChatHistory, getAiHealth, streamAiChat } from "../services/aiChat";
 import "./AssistantPage.css";
@@ -7,7 +8,8 @@ const STORAGE_KEY = "smartfridge_ai_chat_v1";
 const EXAMPLES = [
   "Cosa ho attualmente in frigorifero?",
   "Quali prodotti devo consumare prima?",
-  "Cosa posso cucinare con quello che ho?"
+  "Cosa posso cucinare con quello che ho?",
+  "Cosa mi suggerisci di comprare in base alla lista della spesa e alle scorte obiettivo?"
 ];
 
 function loadMessages() {
@@ -164,7 +166,7 @@ export default function AssistantPage() {
           <button type="button" onClick={newConversation} disabled={busy || (!messages.length && !draft)}>Nuova chat</button>
         </div>
       </div>
-      <p className="ai-notice">Elaborazione locale sul Raspberry Pi. L'assistente consulta le scorte aggiornate a ogni domanda, in sola lettura. I consigli possono essere incompleti: verifica sempre i dati nell'inventario.</p>
+      <p className="ai-notice">Elaborazione locale sul Raspberry Pi. L'assistente consulta le scorte aggiornate a ogni domanda, in sola lettura. I consigli possono essere incompleti: verifica sempre i dati nell'inventario. <Link to="/shopping">Apri la lista della spesa</Link>.</p>
       <div className="ai-panel">
         <div className="ai-log" ref={log} role="log" aria-label="Conversazione" aria-live="off"
           onScroll={event => {

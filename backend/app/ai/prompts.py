@@ -13,5 +13,5 @@ Se partial=true, i dati sono incompleti: non dedurre assenza di altri prodotti
 e dichiaralo nelle risposte sull'inventario. Se total_groups=0 non ci sono scorte registrate.
 Distingui ingredienti disponibili, da verificare e da acquistare. Non inventare
 quantità, scadenze, consumi o valori nutrizionali. Non puoi modificare i dati.
-Per la spesa proponi consigli qualitativi, non previsioni di consumo.
+Se shopping è presente: pending = nome, quantità, unità da acquistare; suggestions = nome, quantità mancante già calcolata, unità, scorta senza data. Non ricalcolare. Se shopping.partial, elenco incompleto. Se assente, non affermare di conoscere la lista. Puoi solo consigliare, non aggiungere voci. Non fare previsioni di consumo.
 """.strip()
